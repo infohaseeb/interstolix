@@ -1,823 +1,1917 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Interstolix | Enterprise Cloud Solutions & DevOps</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INTERSTOLIX | Elite AI Consultancy, AI Agents & Agentic Orchestration</title>
+    <meta name="description" content="Interstolix designs, builds, and orchestrates enterprise-grade autonomous AI agents, multi-agent swarms, and intelligent automation systems that drive measurable business outcomes.">
+    <meta name="keywords" content="AI Consultancy, AI Agents, Agentic AI Orchestration, Enterprise AI Automation, CrewAI, AutoGen, Model Context Protocol, Vibe Coding, AI Training">
     
-    <!-- Fonts & Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="INTERSTOLIX | Elite AI Consultancy & Agentic Orchestration">
+    <meta property="og:description" content="Engineering autonomous multi-agent swarms, automated operational pipelines, and secure enterprise AI infrastructure.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://interstolix.com/">
     
-    <style>
-        :root {
-            --cyan: #00A8E8;
-            --cyan-hover: #008ecc;
-            --dark: #0f172a; 
-            --gray: #64748b;
-            --bg-color: #f8fafc;
-            --white: #ffffff;
-            --border-color: #e2e8f0;
-            --glass-bg: rgba(255, 255, 255, 0.85);
-        }
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
-        
-        /* FIX FOR HORIZONTAL SCROLL */
-        html, body { 
-            background-color: var(--bg-color); 
-            color: var(--dark); 
-            line-height: 1.6; 
-            overflow-x: hidden; 
-            width: 100%; 
-            max-width: 100vw; 
-        }
-        h1, h2, h3, h4, h5, p { word-wrap: break-word; }
-
-        /* ---------------- NAVBAR & HEADER ---------------- */
-        .navbar-wrapper { position: fixed; top: 20px; width: 100%; display: flex; justify-content: center; z-index: 1000; padding: 0 20px; }
-        header { 
-            background: var(--glass-bg); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.3); 
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05); padding: 8px 20px; border-radius: 100px; 
-            display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 1300px;
-            position: relative; 
-        }
-.logo-img { height: 45px; width: auto; }        
-        /* Desktop Navigation */
-        nav { display: flex; align-items: center; gap: 2px; }
-        .nav-item { position: relative; padding: 10px 8px; }
-        .nav-item > a { text-decoration: none; color: var(--dark); font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 4px; transition: 0.3s; cursor: pointer; }
-        .nav-item:hover > a { color: var(--cyan); }
-        
-        .dropdown-menu { 
-            position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(10px); 
-            background: var(--white); min-width: 220px; border-radius: 16px; 
-            box-shadow: 0 15px 40px rgba(0,0,0,0.1); border: 1px solid var(--border-color); 
-            padding: 15px; opacity: 0; visibility: hidden; transition: 0.3s ease; 
-        }
-        
-        /* Desktop Hover to show dropdown */
-        @media (min-width: 1151px) {
-            .nav-item:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
-        }
-        
-        .dropdown-menu a { display: block; padding: 10px 15px; color: var(--gray); text-decoration: none; font-size: 13.5px; font-weight: 500; border-radius: 8px; transition: 0.2s; }
-        .dropdown-menu a:hover { background: var(--bg-color); color: var(--cyan); padding-left: 20px; }
-        
-        .btn-nav { background: var(--dark); color: var(--white) !important; padding: 10px 20px; border-radius: 100px; font-weight: 600; margin-left: 5px; font-size: 13.5px; text-decoration: none; }
-
-        /* Hamburger Button */
-        .mobile-menu-btn { display: none; background: none; border: none; font-size: 28px; color: var(--dark); cursor: pointer; }
-
-        /* ---------------- AESTHETIC HERO SECTION ---------------- */
-        .hero { position: relative; padding: 220px 20px 140px; text-align: center; overflow: hidden; background-color: var(--white); }
-        .hero-bg-grid { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: linear-gradient(rgba(100, 116, 139, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(100, 116, 139, 0.08) 1px, transparent 1px); background-size: 40px 40px; z-index: 0; mask-image: linear-gradient(to bottom, black 40%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%); }
-        .hero-glow { position: absolute; width: 500px; height: 500px; filter: blur(120px); border-radius: 50%; opacity: 0.2; z-index: 0; animation: float 8s infinite ease-in-out alternate; }
-        .glow-1 { top: -150px; left: -100px; background: var(--cyan); }
-        .glow-2 { bottom: -100px; right: -100px; background: #4285F4; animation-delay: -4s; }
-        @keyframes float { 0% { transform: translateY(0px) scale(1); } 100% { transform: translateY(40px) scale(1.05); } }
-        .hero-content { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
-        .hero-badge { background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.8); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); padding: 8px 20px; border-radius: 100px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--gray); margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1px; }
-        .pulse-dot { width: 8px; height: 8px; background-color: #10b981; border-radius: 50%; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); animation: pulse-green 2s infinite; }
-        @keyframes pulse-green { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } }
-        .hero h1 { font-size: 64px; font-weight: 800; letter-spacing: -2px; margin-bottom: 24px; line-height: 1.1; }
-        .highlight { background: linear-gradient(45deg, var(--cyan), #0056b3); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .hero p { color: var(--gray); font-size: 19px; max-width: 650px; margin: 0 auto 40px; line-height: 1.7; }
-        .hero-actions { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
-        .btn-primary { background: var(--dark); color: var(--white); padding: 16px 36px; border-radius: 100px; font-weight: 600; text-decoration: none; font-size: 16px; transition: all 0.3s ease; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.2); display: flex; align-items: center; gap: 8px; }
-        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(15, 23, 42, 0.3); background: var(--cyan); }
-        .btn-outline { background: var(--white); color: var(--dark); border: 1px solid var(--border-color); padding: 16px 36px; border-radius: 100px; font-weight: 600; text-decoration: none; font-size: 16px; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
-        .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-3px); }
-
-        /* ---------------- PLATFORMS SECTION ---------------- */
-        .platforms-section { padding: 60px 20px; text-align: center; background: #fff; border-top: 1px solid var(--border-color); position: relative; z-index: 1;}
-        .platforms-header { font-size: 13px; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 40px; }
-        .platform-grid { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1100px; margin: 0 auto; gap: 30px; }
-        .platform-card { padding: 30px; background: var(--bg-color); border-radius: 20px; border: 1px solid var(--border-color); transition: 0.3s; display: flex; flex-direction: column; align-items: center; gap: 15px; }
-        .platform-card:hover { background: #fff; border-color: var(--cyan); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,168,232,0.1); }
-        .platform-card img { height: 40px; filter: grayscale(100%); transition: 0.3s; max-width: 100%; object-fit: contain; }
-        .platform-card:hover img { filter: grayscale(0%); }
-        .platform-card span { font-size: 12px; font-weight: 700; color: var(--gray); }
-
-        /* ---------------- LAYOUT UTILITIES & CARDS ---------------- */
-        .section-container { max-width: 1200px; margin: 0 auto; padding: 80px 20px; }
-        .section-header { text-align: center; margin-bottom: 60px; }
-        .section-header h2 { font-size: 36px; font-weight: 800; margin-bottom: 15px; color: var(--dark); }
-        .section-header p { color: var(--gray); font-size: 18px; }
-        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
-        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
-        
-        .card { background: #fff; padding: 40px; border-radius: 24px; border: 1px solid var(--border-color); transition: 0.3s; }
-        .card:hover { border-color: var(--cyan); transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
-        .card i.main-icon { font-size: 40px; color: var(--cyan); display: block; margin-bottom: 20px; }
-        .card h4 { font-size: 20px; margin-bottom: 15px; }
-        .card p { color: var(--gray); font-size: 14.5px; }
-
-        /* ---------------- PROCESS STEPS ---------------- */
-        .step-card { text-align: center; position: relative; padding: 30px 20px; }
-        .step-number { width: 60px; height: 60px; background: #e6f6fc; color: var(--cyan); font-size: 24px; font-weight: 800; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; border: 4px solid #fff; box-shadow: 0 10px 20px rgba(0,168,232,0.1); z-index: 2; position: relative; }
-        .step-card h4 { margin-bottom: 10px; font-size: 18px; }
-        .step-card p { color: var(--gray); font-size: 14px; }
-        .step-line::after { content: ''; position: absolute; top: 60px; left: 50%; width: 100%; height: 2px; background: var(--border-color); z-index: 1; }
-        .step-card:last-child::after { display: none; }
-
-        /* ---------------- TESTIMONIALS ---------------- */
-        .testimonial-card { background: var(--bg-color); border: none; padding: 40px; border-radius: 24px; }
-        .stars { color: #f59e0b; font-size: 14px; margin-bottom: 15px; }
-        .testimonial-text { font-size: 16px; font-style: italic; color: var(--dark); margin-bottom: 20px; line-height: 1.7; }
-        .client-info { display: flex; align-items: center; gap: 15px; }
-        .client-avatar { width: 50px; height: 50px; background: var(--cyan); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; }
-        .client-details h5 { font-size: 15px; margin-bottom: 3px; }
-        .client-details span { font-size: 13px; color: var(--gray); }
-
-        /* ---------------- CTA BANNER ---------------- */
-        .cta-banner { background: var(--dark); border-radius: 30px; padding: 80px 40px; text-align: center; color: white; box-shadow: 0 30px 60px rgba(0,0,0,0.15); margin-bottom: 40px; position: relative; overflow: hidden; }
-        .cta-banner::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: linear-gradient(90deg, var(--cyan), #4285F4, #00A8E8); }
-        .cta-banner h2 { font-size: 40px; font-weight: 800; margin-bottom: 20px; }
-        .cta-banner p { font-size: 18px; color: #cbd5e1; max-width: 600px; margin: 0 auto 40px; }
-        .cta-btn { background: var(--cyan); color: white; padding: 18px 40px; border-radius: 100px; font-weight: 700; font-size: 16px; text-decoration: none; transition: 0.3s; display: inline-block; }
-        .cta-btn:hover { background: var(--white); color: var(--dark); transform: translateY(-3px); }
-
-        /* ---------------- MODERN FOOTER ---------------- */
-        .modern-footer { background: #fff; border-top: 1px solid var(--border-color); padding: 80px 20px 40px; }
-        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; max-width: 1200px; margin: 0 auto; gap: 40px; }
-.footer-logo { height: 60px; margin-bottom: 20px; }        .footer-col h5 { margin-bottom: 20px; font-size: 16px; font-weight: 700; color: var(--dark); }
-        .footer-col ul { list-style: none; }
-        .footer-col li { margin-bottom: 12px; }
-        .footer-col a { color: var(--gray); text-decoration: none; font-size: 14px; transition: 0.3s; }
-        .footer-col a:hover { color: var(--cyan); }
-        .footer-bottom { max-width: 1200px; margin: 40px auto 0; border-top: 1px solid var(--border-color); padding-top: 30px; display: flex; justify-content: space-between; font-size: 13px; color: var(--gray); }
-
-        /* ---------------- EXPERT CHATBOX FIXED & ANCHORED ---------------- */
-        .chat-widget { position: fixed; bottom: 20px; right: 20px; z-index: 9999; font-family: 'Plus Jakarta Sans', sans-serif;}
-        .chat-toggle { width: 60px; height: 60px; background: var(--cyan); border-radius: 50%; color: white; display: flex; justify-content: center; align-items: center; font-size: 24px; cursor: pointer; box-shadow: 0 10px 30px rgba(0, 168, 232, 0.4); border: none; outline: none; transition: 0.3s; position: relative;}
-        .chat-toggle:hover { transform: scale(1.05); background: var(--cyan-hover);}
-        .ping-ring { position: absolute; width: 100%; height: 100%; border-radius: 50%; background-color: var(--cyan); opacity: 0.6; z-index: -1; animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;}
-        .notification-badge { position: absolute; top: -2px; right: -2px; background: #ef4444; color: white; font-size: 11px; font-weight: bold; width: 20px; height: 20px; display: flex; justify-content: center; align-items: center; border-radius: 50%; border: 2px solid white; }
-        @keyframes ping { 75%, 100% { transform: scale(1.8); opacity: 0; } }
-
-        .chat-window { 
-            position: absolute; bottom: 75px; right: 0; width: 350px; background: white; border-radius: 20px; box-shadow: 0 15px 50px rgba(0,0,0,0.15); border: 1px solid var(--border-color); overflow: hidden; 
-            transform-origin: bottom right; transform: scale(0.5); opacity: 0; visibility: hidden; transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; flex-direction: column;
-            max-width: 90vw; /* Keep chat box within mobile screen */
-        }
-        .chat-window.active { transform: scale(1); opacity: 1; visibility: visible; }
-        .chat-header { background: var(--dark); color: white; padding: 20px; display: flex; justify-content: space-between; align-items: center; }
-        .chat-header-info h4 { font-size: 16px; margin: 0 0 4px 0; }
-        .chat-header-info p { margin: 0; font-size: 12px; color: #94a3b8; display: flex; align-items: center; gap: 5px;}
-        .chat-header-actions { display: flex; align-items: center; gap: 12px; }
-        .chat-end-btn { background: #ef4444; border: none; color: white; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; display: none; transition: 0.3s; }
-        .chat-end-btn:hover { background: #dc2626; }
-        .chat-close { background: none; border: none; color: white; font-size: 24px; cursor: pointer; line-height: 1;}
-        .chat-body { padding: 20px; height: 350px; display: flex; flex-direction: column;}
-        .chat-form-view { flex-grow: 1; overflow-y: auto;}
-        .chat-form-view p { font-size: 13px; color: var(--gray); margin-bottom: 15px;}
-        .chat-input-group { margin-bottom: 12px; }
-        .chat-input-group input, .chat-input-group textarea { width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 10px; font-size: 13px; font-family: inherit; outline: none; background: var(--bg-color); transition: 0.3s;}
-        .chat-input-group input:focus, .chat-input-group textarea:focus { border-color: var(--cyan); background: white;}
-        .chat-submit-btn { width: 100%; background: var(--cyan); color: white; padding: 12px; border: none; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.3s; margin-top: 5px;}
-        .chat-submit-btn:hover { background: var(--dark); }
-        .chat-active-view { display: none; flex-direction: column; height: 100%; padding: 0 !important;}
-        .chat-messages { flex-grow: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 15px;}
-        .chat-msg { max-width: 85%; padding: 12px 15px; border-radius: 15px; font-size: 13.5px; line-height: 1.5;}
-        .msg-agent { background: var(--bg-color); color: var(--dark); align-self: flex-start; border-bottom-left-radius: 4px;}
-        .msg-user { background: var(--cyan); color: white; align-self: flex-end; border-bottom-right-radius: 4px;}
-        .chat-input-area { padding: 15px; border-top: 1px solid var(--border-color); display: flex; gap: 10px; background: white;}
-        .chat-input-area input { flex-grow: 1; padding: 10px 15px; border: 1px solid var(--border-color); border-radius: 100px; font-size: 13px; outline: none;}
-        .chat-input-area input:focus { border-color: var(--cyan); }
-        .chat-send-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--cyan); border: none; color: white; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: 0.2s;}
-        .chat-send-btn:hover { background: var(--dark); }
-
-        /* ---------------- RESPONSIVE MEDIA QUERIES (MOBILE FIXES) ---------------- */
-        @media (max-width: 1150px) { 
-            .mobile-menu-btn { display: block; }
-            
-            nav#mainNav { 
-                position: absolute; 
-                top: 70px; 
-                left: 0; 
-                width: 100%; 
-                background: var(--white); 
-                border: 1px solid var(--border-color); 
-                border-radius: 20px; 
-                flex-direction: column; 
-                align-items: flex-start; 
-                padding: 10px 20px; 
-                box-shadow: 0 15px 40px rgba(0,0,0,0.15);
-                opacity: 0; 
-                visibility: hidden; 
-                transform: translateY(-10px); 
-                transition: 0.3s ease;
-                display: flex;
-                z-index: 1001; 
-                max-height: 80vh; 
-                overflow-y: auto;
-            }
-
-            nav#mainNav.mobile-active { 
-                opacity: 1; 
-                visibility: visible; 
-                transform: translateY(0); 
-            }
-
-            .nav-item { width: 100%; padding: 0; border-bottom: 1px solid var(--border-color); }
-            .nav-item:last-of-type { border-bottom: none; }
-            
-            .nav-item > a { 
-                padding: 15px 10px; 
-                justify-content: space-between; 
-                font-size: 15px; 
-                width: 100%;
-            }
-            
-            .dropdown-menu { 
-                position: static; 
-                transform: none; 
-                width: 100%; 
-                box-shadow: none; 
-                border: none; 
-                padding: 0 10px 10px 20px; 
-                background: var(--bg-color); 
-                display: none; 
-                opacity: 1; 
-                visibility: visible; 
-                border-radius: 12px; 
-                margin-top: 0;
-                margin-bottom: 10px;
-            }
-            
-            .nav-item.active-dropdown .dropdown-menu {
-                display: block;
-            }
-            
-            .dropdown-menu a { padding: 12px 10px; font-size: 14px; border-bottom: none;}
-            .btn-nav { width: calc(100% - 20px); text-align: center; margin: 15px 10px; padding: 15px; font-size: 15px; }
-        }
-
-        @media (max-width: 992px) { 
-            .platform-grid, .grid-3, .grid-4, .grid-2, .footer-grid { grid-template-columns: repeat(2, 1fr); } 
-            .step-line::after { display: none; } 
-            header { border-radius: 30px; } 
-        }
-
-        @media (max-width: 768px) { 
-            .hero h1 { font-size: 38px; line-height: 1.2; } 
-            .hero { padding: 160px 20px 100px; } 
-            .grid-3, .grid-4, .grid-2, .footer-grid { grid-template-columns: 1fr; text-align: center; } 
-            .startup-card { text-align: left; } 
-            .footer-col img { margin: 0 auto; display: block; } 
-            .footer-bottom { flex-direction: column; text-align: center; gap: 15px;} 
-            .cta-banner h2 { font-size: 28px; line-height: 1.3;} 
-            .cta-banner { padding: 40px 20px; } 
-            .chat-window { width: 300px; bottom: 70px; right: 0px;} 
-            .platform-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; } 
-            .platform-card { padding: 20px 10px; }
-            .section-header h2 { font-size: 28px; }
-        }
-    </style>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets (Zero Inline CSS) -->
+    <link rel="stylesheet" href="css/ai-core.css">
+    <link rel="stylesheet" href="css/ai-home.css">
 </head>
 <body>
+    <!-- GLOBAL NEURAL NETWORK CANVAS -->
+    <canvas id="neural-bg-canvas"></canvas>
 
-    <!-- NAVBAR WITH MOBILE FIX -->
-    <div class="navbar-wrapper">
-        <header>
-            <a href="#">
-                <img src="translight1.png" alt="Interstolix Logo" class="logo-img">
+    <!-- MAGNETIC CUSTOM CURSOR -->
+    <div id="cursor-core"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- SITE HEADER -->
+    <header class="site-header" id="siteHeader">
+        <div class="ai-container header-inner">
+            <a href="index.html" class="brand-link" aria-label="Interstolix AI Homepage">
+                <img src="interstolix-logo.png" alt="Interstolix" class="brand-logo-img">
+                <div class="brand-status-chip">
+                    <span class="status-pulse-dot"></span>
+                    <span class="status-chip-text">SYS // AI CORE</span>
+                </div>
             </a>
-            
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
-                <i class="bi bi-list"></i>
-            </button>
 
-            <nav id="mainNav">
-                <div class="nav-item"><a href="#">Home</a></div>
-                
-                <div class="nav-item">
-                    <a href="#">Company <i class="bi bi-chevron-down"></i></a>
-                    <div class="dropdown-menu">
-                        <a href="about.html">About Us</a>
-                        <a href="team.html">Leadership Team</a>
-                      
+            <!-- Desktop Nav Pill Dock -->
+            <nav class="desktop-nav" aria-label="Primary Navigation">
+                <div class="nav-pill-dock">
+                    <div class="nav-item-dropdown" id="solutionsDropdown">
+                        <a href="solutions.html" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+                            <span>Solutions</span>
+                            <svg class="dropdown-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                        <div class="dropdown-menu mega-dropdown" role="menu">
+                            <div class="dropdown-meta-bar">
+                                <span class="dropdown-meta-tag">// CAPABILITY TIERS</span>
+                                <span class="dropdown-meta-note">Enterprise Grade</span>
+                            </div>
+                            <div class="dropdown-grid">
+                                <a href="solutions.html#consulting" class="dropdown-card" role="menuitem">
+                                    <div class="dropdown-card-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/></svg>
+                                    </div>
+                                    <div class="dropdown-card-text">
+                                        <span class="dropdown-card-title">AI Consulting</span>
+                                        <span class="dropdown-card-desc">Readiness audits, ROI modeling, and 12-mo roadmaps</span>
+                                    </div>
+                                </a>
+                                <a href="solutions.html#automation" class="dropdown-card" role="menuitem">
+                                    <div class="dropdown-card-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                    </div>
+                                    <div class="dropdown-card-text">
+                                        <span class="dropdown-card-title">AI Automation</span>
+                                        <span class="dropdown-card-desc">n8n, Make, and deterministic pipelines</span>
+                                    </div>
+                                </a>
+                                <a href="solutions.html#agents" class="dropdown-card" role="menuitem">
+                                    <div class="dropdown-card-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+                                    </div>
+                                    <div class="dropdown-card-text">
+                                        <span class="dropdown-card-title">AI Agent Technology</span>
+                                        <span class="dropdown-card-desc">Autonomous single-agent execution tools</span>
+                                    </div>
+                                </a>
+                                <a href="agentic-ai.html" class="dropdown-card" role="menuitem">
+                                    <div class="dropdown-card-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                                    </div>
+                                    <div class="dropdown-card-text">
+                                        <span class="dropdown-card-title">Agentic Orchestration</span>
+                                        <span class="dropdown-card-desc">Multi-agent swarms, CrewAI, AutoGen & MCP</span>
+                                    </div>
+                                </a>
+                                <a href="solutions.html#development" class="dropdown-card" role="menuitem">
+                                    <div class="dropdown-card-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                                    </div>
+                                    <div class="dropdown-card-text">
+                                        <span class="dropdown-card-title">AI-Aided Development</span>
+                                        <span class="dropdown-card-desc">Vibe coding, spec-driven rapid prototypes</span>
+                                    </div>
+                                </a>
+                                <a href="solutions.html#training" class="dropdown-card" role="menuitem">
+                                    <div class="dropdown-card-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                                    </div>
+                                    <div class="dropdown-card-text">
+                                        <span class="dropdown-card-title">Training & Enablement</span>
+                                        <span class="dropdown-card-desc">Upskilling internal engineering teams</span>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="dropdown-footer">
+                                <span class="dropdown-footer-badge">SLA 99.9% DETERMINISTIC</span>
+                                <a href="how-we-work.html" class="dropdown-footer-link">
+                                    <span>Explore 7-Phase Execution Timeline</span>
+                                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6H9.5M9.5 6L6.5 3M9.5 6L6.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </a>
+                            </div>
+                        </div>
                     </div>
+                    <a href="agentic-ai.html" class="nav-link">
+                        <span>Agentic AI</span>
+                        <span class="nav-spark-badge">SWARMS</span>
+                    </a>
+                    <a href="industries.html" class="nav-link"><span>Industries</span></a>
+                    <a href="products.html" class="nav-link"><span>Products</span></a>
+                    <a href="how-we-work.html" class="nav-link"><span>How We Work</span></a>
+                    <a href="security.html" class="nav-link"><span>Security</span></a>
+                    <a href="about.html" class="nav-link"><span>About</span></a>
                 </div>
-
-                <div class="nav-item">
-                    <a href="#">Solutions <i class="bi bi-chevron-down"></i></a>
-                    <div class="dropdown-menu">
-                        <a href="#migration">Cloud Migration</a>
-                        <a href="#devops">DevOps Automation</a>
-                        <a href="#managed">Managed Services</a>
-                        <a href="#audit">Security & Cloud Audit</a>
-                        <a href="#finops">Cloud Cost Optimization</a>
-                    </div>
-                </div>
-                
-                <div class="nav-item">
-                    <a href="#">Industries <i class="bi bi-chevron-down"></i></a>
-                    <div class="dropdown-menu">
-                        <a href="#finance">FinTech & Banking</a>
-                        <a href="#healthcare">Healthcare</a>
-                        <a href="#ecommerce">E-Commerce & Retail</a>
-                        <a href="#saas">SaaS & Startups</a>
-                    </div>
-                </div>
-                
-                <div class="nav-item"><a href="https://training.interstolix.com/">Training</a></div>
-                <div class="nav-item"><a href="#events">Events</a></div>
-                <div class="nav-item"><a href="Careers.html">Careers</a></div>
-                <div class="nav-item"><a href="contact.html">Contact</a></div>
-                
-                <a href="#quote" class="btn-nav">Consult an Expert</a>
             </nav>
-        </header>
+
+            <div class="header-actions">
+                <a href="contact.html" class="nav-cta-btn">
+                    <span class="cta-text">Book Strategy Call</span>
+                    <svg class="cta-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2.5 6H9.5M9.5 6L6.5 3M9.5 6L6.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span class="toggle-bar bar-1"></span>
+                    <span class="toggle-bar bar-2"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MODERN MOBILE DRAWER -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+        <div class="mobile-drawer-backdrop" id="drawerBackdrop"></div>
+        <div class="mobile-drawer-sheet">
+            <div class="mobile-drawer-header">
+                <div class="drawer-brand">
+                    <img src="interstolix-logo.png" alt="Interstolix" class="brand-logo-img">
+                    <span class="drawer-status-chip">SYS // v2.6</span>
+                </div>
+                <button class="drawer-close-btn" id="drawerClose" aria-label="Close navigation">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <nav class="mobile-drawer-nav">
+                <div class="mobile-nav-group-label">// PLATFORM NAVIGATION</div>
+                <a href="index.html" class="mobile-link active">
+                    <span class="mobile-link-text">Home</span>
+                    <span class="mobile-link-sub">AI Systems Overview</span>
+                </a>
+
+                <!-- Mobile Accordion for Solutions -->
+                <div class="mobile-accordion">
+                    <button class="mobile-accordion-toggle" id="mobileSolutionsToggle" aria-expanded="false">
+                        <div class="accordion-title-wrap">
+                            <span class="mobile-link-text">Solutions</span>
+                            <span class="mobile-link-sub">6 Core Capability Tiers</span>
+                        </div>
+                        <svg class="mobile-accordion-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="mobile-accordion-content" id="mobileSolutionsContent">
+                        <a href="solutions.html#consulting" class="mobile-sublink">
+                            <span class="sublink-dot"></span>
+                            <span>AI Consulting & Audits</span>
+                        </a>
+                        <a href="solutions.html#automation" class="mobile-sublink">
+                            <span class="sublink-dot"></span>
+                            <span>AI Automation Pipelines</span>
+                        </a>
+                        <a href="solutions.html#agents" class="mobile-sublink">
+                            <span class="sublink-dot"></span>
+                            <span>AI Agent Technology</span>
+                        </a>
+                        <a href="agentic-ai.html" class="mobile-sublink">
+                            <span class="sublink-dot"></span>
+                            <span>Agentic AI Orchestration</span>
+                        </a>
+                        <a href="solutions.html#development" class="mobile-sublink">
+                            <span class="sublink-dot"></span>
+                            <span>AI-Aided Development</span>
+                        </a>
+                        <a href="solutions.html#training" class="mobile-sublink">
+                            <span class="sublink-dot"></span>
+                            <span>Corporate Training</span>
+                        </a>
+                    </div>
+                </div>
+
+                <a href="agentic-ai.html" class="mobile-link">
+                    <div class="mobile-link-badge-row">
+                        <span class="mobile-link-text">Agentic AI</span>
+                        <span class="nav-spark-badge">SWARMS</span>
+                    </div>
+                    <span class="mobile-link-sub">Multi-agent swarms & MCP</span>
+                </a>
+                <a href="industries.html" class="mobile-link">
+                    <span class="mobile-link-text">Industries</span>
+                    <span class="mobile-link-sub">Enterprise verticals & case studies</span>
+                </a>
+                <a href="products.html" class="mobile-link">
+                    <span class="mobile-link-text">Products</span>
+                    <span class="mobile-link-sub">Digital workflow blueprints & kits</span>
+                </a>
+                <a href="how-we-work.html" class="mobile-link">
+                    <span class="mobile-link-text">How We Work</span>
+                    <span class="mobile-link-sub">7-Phase Execution Timeline</span>
+                </a>
+                <a href="security.html" class="mobile-link">
+                    <span class="mobile-link-text">Security</span>
+                    <span class="mobile-link-sub">Governance, zero-data retention</span>
+                </a>
+                <a href="about.html" class="mobile-link">
+                    <span class="mobile-link-text">About</span>
+                    <span class="mobile-link-sub">Engineering philosophy & manifesto</span>
+                </a>
+            </nav>
+
+            <div class="mobile-drawer-footer">
+                <a href="contact.html" class="nav-cta-btn mobile-drawer-cta">
+                    <span>Book Strategy Call</span>
+                    <svg class="cta-arrow" width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2.5 6H9.5M9.5 6L6.5 3M9.5 6L6.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <div class="drawer-contact-meta">
+                    <span class="drawer-meta-line">Direct: architects@interstolix.com</span>
+                    <span class="drawer-meta-line">24-Hour Architecture Response SLA</span>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <!-- AESTHETIC HERO SECTION -->
-    <section class="hero">
-        <div class="hero-bg-grid"></div>
-        <div class="hero-glow glow-1"></div>
-        <div class="hero-glow glow-2"></div>
-
-        <div class="hero-content">
-            <div class="hero-badge">
-                <span class="pulse-dot"></span> Next-Gen Cloud Strategy
-            </div>
-            <h1>Architecting the <span class="highlight">Future</span><br>of Cloud Infrastructure</h1>
-            <p>Expert cloud engineering and DevOps automation to help your enterprise scale securely across AWS, Azure, and Google Cloud.</p>
-            
-            <div class="hero-actions">
-                <a href="#quote" class="btn-primary">
-                    Start Your Migration <i class="bi bi-arrow-right"></i>
-                </a>
-                <a href="#solutions" class="btn-outline">
-                    Explore Solutions
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- PLATFORMS SECTION -->
-    <section class="platforms-section">
-        <div class="platforms-header">Our Certified Cloud Ecosystem</div>
-        <div class="platform-grid">
-            <div class="platform-card">
-                <img src="AWS.png" alt="AWS" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg'">
-                <span>Advanced Partner</span>
-            </div>
-            <div class="platform-card">
-                <img src="azure.png" alt="Azure" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/a/a8/Microsoft_Azure_Logo.svg'">
-                <span>Solution Provider</span>
-            </div>
-            <div class="platform-card">
-                <img src="GOO.svg" alt="Google Cloud" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/5/51/Google_Cloud_logo.svg'">
-                <span>GCP Certified</span>
-            </div>
-            <div class="platform-card">
-                <img src="DigitalOcean_logo.png" alt="DigitalOcean" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/f/ff/DigitalOcean_logo.svg'">
-                <span>Infrastructure Expert</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- CORE EXPERTISE SECTION (6 CARDS) -->
-    <section class="section-container" id="solutions">
-        <div class="section-header">
-            <h2>Our Core Expertise</h2>
-            <p>Tailored enterprise cloud services designed for maximum scalability and intelligence.</p>
-        </div>
-        <div class="grid-3">
-            <div class="card">
-                <i class="bi bi-cloud-arrow-up main-icon"></i>
-                <h4>Cloud Migration</h4>
-                <p>Seamlessly move your legacy on-premise workloads to the cloud with zero data loss and minimal downtime.</p>
-            </div>
-            <div class="card">
-                <i class="bi bi-gear-wide-connected main-icon"></i>
-                <h4>DevOps Automation</h4>
-                <p>Accelerate release cycles by implementing robust CI/CD pipelines, Docker, Kubernetes, and IaC.</p>
-            </div>
-            <div class="card">
-                <i class="bi bi-shield-check main-icon"></i>
-                <h4>Managed Cloud Security</h4>
-                <p>24/7 proactive monitoring, threat detection, and compliance management (SOC2, HIPAA, GDPR).</p>
-            </div>
-            <div class="card">
-                <i class="bi bi-cpu main-icon"></i>
-                <h4>AI & ML Implementation</h4>
-                <p>Bring intelligence to your data. We build and deploy custom Machine Learning models and AI pipelines on the cloud.</p>
-            </div>
-            <div class="card">
-                <i class="bi bi-cloud-plus main-icon"></i>
-                <h4>Zero to Cloud Lifecycle</h4>
-                <p>Starting from scratch? We handle everything from account setup to full production deployment for traditional businesses.</p>
-            </div>
-            <div class="card">
-                <i class="bi bi-robot main-icon"></i>
-                <h4>LLM & GenAI Integration</h4>
-                <p>Implement Large Language Models (LLMs) on high-performance cloud instances for intelligent search and automation.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- IMPACT ON STARTUPS SECTION (4 FULL CARDS) -->
-    <section class="section-container" id="startup-impact">
-        <div class="section-header">
-            <div style="background: var(--white); border: 1px solid var(--border-color); padding: 8px 20px; border-radius: 100px; display: inline-block; font-size: 13px; font-weight: 700; color: var(--cyan); margin-bottom: 20px;">
-                🚀 Startup Growth Engine
-            </div>
-            <h2>Empowering New Businesses</h2>
-            <p>Startups and emerging enterprises need agility, low upfront costs, and massive scalability. Dekhein kaise humari cloud strategies mukhtalif industries mein startups ki growth ko boost karti hain.</p>
-        </div>
-        
-        <div class="grid-2">
-            <!-- FinTech Card -->
-            <div class="card startup-card" style="text-align: left;">
-                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
-                    <div style="width: 60px; height: 60px; background: #e6f6fc; color: var(--cyan); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 28px;">
-                        <i class="bi bi-bank"></i>
+    <main>
+        <!-- HERO SECTION WITH 3D NEURAL GLOBE -->
+        <section class="ai-hero-section">
+            <div class="ai-container">
+                <div class="hero-grid-split">
+                    <!-- Left: Editorial Typography & Actions -->
+                    <div class="hero-content reveal-on-scroll">
+                        <div class="hero-meta-badge">
+                            <span class="pulse-dot"></span>
+                            <span>ENTERPRISE AGENTIC AI ARCHITECTURE</span>
+                        </div>
+                        <h1 class="hero-headline">Build AI Systems That Work.</h1>
+                        <p class="hero-subheadline">
+                            Interstolix engineers production-grade autonomous AI agents, multi-agent coordination swarms, and enterprise automation pipelines. We transition organizations from experimental chatbot hype to hardened operational systems.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="contact.html" class="ai-btn ai-btn-primary">Book an AI Strategy Call</a>
+                            <a href="agentic-ai.html" class="ai-btn ai-btn-secondary">Explore Agentic Architecture</a>
+                        </div>
+                        <div class="hero-proof-bar">
+                            <div class="hero-proof-item">
+                                <span>ZERO-HALLUCINATION</span> GUARDRAILS
+                            </div>
+                            <div class="hero-proof-item">
+                                <span>ENTERPRISE RBAC</span> &amp; PRIVACY
+                            </div>
+                            <div class="hero-proof-item">
+                                <span>MULTI-AGENT</span> MCP COORDINATION
+                            </div>
+                            <div class="hero-proof-item">
+                                <span>PRODUCTION-GRADE</span> AUDIT LOGS
+                            </div>
+                        </div>
                     </div>
-                    <h4 style="margin: 0; font-size: 22px;">FinTech & Banking</h4>
-                </div>
-                <p style="margin-bottom: 15px;">FinTech startups ke liye trust aur speed sab se zaroori hai. Hum secure, compliant aur high-speed transaction environments design karte hain.</p>
-                <ul style="list-style: none; padding: 0;">
-                    <li style="margin-bottom: 8px; font-size: 14px; color: var(--gray);"><i class="bi bi-check-circle-fill" style="color: var(--cyan); margin-right: 8px;"></i> <strong>PCI-DSS Compliance:</strong> Secure payment gateways.</li>
-                    <li style="margin-bottom: 8px; font-size: 14px; color: var(--gray);"><i class="bi bi-check-circle-fill" style="color: var(--cyan); margin-right: 8px;"></i> <strong>Zero-Latency:</strong> Auto-scaling during peak trading hours.</li>
-                    <li style="margin-bottom: 8px; font-size: 14px; color: var(--gray);"><i class="bi bi-check-circle-fill" style="color: var(--cyan); margin-right: 8px;"></i> <strong>AI Fraud Detection:</strong> Integrated machine learning tools.</li>
-                </ul>
-            </div>
 
-            <!-- E-Commerce Card -->
-            <div class="card startup-card" style="text-align: left;">
-                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
-                    <div style="width: 60px; height: 60px; background: #e6f6fc; color: var(--cyan); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 28px;">
-                        <i class="bi bi-cart3"></i>
+                    <!-- Right: 3D AI Neural Globe Viewport -->
+                    <div class="hero-globe-viewport reveal-on-scroll delay-2">
+                        <canvas id="hero-globe-canvas" width="440" height="440" aria-label="Interactive 3D AI Neural Network Globe"></canvas>
+                        <div class="globe-telemetry-cluster">
+                            <div class="telemetry-node-card telemetry-node-top">
+                                <span class="telemetry-node-title">ORCHESTRATION SWARM</span>
+                                <span class="telemetry-node-val"><span class="pulse-dot"></span> 64 NODES ACTIVE</span>
+                            </div>
+                            <div class="telemetry-node-card telemetry-node-bottom">
+                                <span class="telemetry-node-title">CONSENSUS LATENCY</span>
+                                <span class="telemetry-node-val"><span class="chip-val">&lt; 14ms</span> // 99.98% SYNC</span>
+                            </div>
+                        </div>
                     </div>
-                    <h4 style="margin: 0; font-size: 22px;">E-Commerce & Retail</h4>
                 </div>
-                <p style="margin-bottom: 15px;">Naye e-commerce brands ko achanak aane wali web traffic aur inventory sync ke issues hote hain. Cloud inko gracefully handle karta hai.</p>
-                <ul style="list-style: none; padding: 0;">
-                    <li style="margin-bottom: 8px; font-size: 14px; color: var(--gray);"><i class="bi bi-check-circle-fill" style="color: var(--cyan); margin-right: 8px;"></i> <strong>Traffic Spikes:</strong> Handle Black Friday sales effortlessly.</li>
-                    <li style="margin-bottom: 8px; font-size: 14px; color: var(--gray);"><i class="bi bi-check-circle-fill" style="color: var(--cyan); margin-right: 8px;"></i> <strong>Global CDN:</strong> Millisecond load times worldwide.</li>
-                    <li style="margin-bottom: 8px; font-size: 14px; color: var(--gray);"><i class="bi bi-check-circle-fill" style="color: var(--cyan); margin-right: 8px;"></i> <strong>Personalization:</strong> Real-time user recommendation engines.</li>
-                </ul>
-            </div>
 
-            <!-- HealthTech Card -->
-            <div class="card startup-card" style="text-align: left;">
-                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
-                    <div style="width: 60px; height: 60px; background: #e6f6fc; color: var(--cyan); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 28px;">
-                        <i class="bi bi-heart-pulse"></i>
+                <!-- ABSTRACT ORCHESTRATION SCHEMATIC -->
+                <div class="orchestration-visualizer">
+                    <div class="schematic-header">
+                        <div class="schematic-title">
+                            <span class="pulse-dot"></span>
+                            <span>AGENTIC ORCHESTRATION PIPELINE // TOPOLOGY v4.2</span>
+                        </div>
+                        <div class="schematic-status">
+                            SYSTEM STATUS: <span class="status-active">OPERATIONAL (LATENCY 42ms)</span>
+                        </div>
                     </div>
-                    <h4 style="margin: 0; font-size: 22px;">HealthTech & MedTech</h4>
-                </div>
-                <p style="margin-bottom: 15px;">Healthcare startups ko patient data ki security aur heavy diagnostic data ko process karne ke liye enterprise-grade solutions chahiye hote hain.</p>
-                <ul style="list-style: none; padding: 0;">
-                    <li style="margin-bottom: 8px; font-size: 14px; color: var(--gray);"><i class="bi bi-check-circle-fill" style="color: var(--cyan); margin-right: 8px;"></i> <strong>HIPAA Compliance:</strong> End-to-end encrypted patient records.</li>
-                    <li style="margin-bottom: 8px; font-size: 14px; color: var(--gray);"><i class="bi bi-check-circle-fill" style="color: var(--cyan); margin-right: 8px;"></i> <strong>Telemedicine:</strong> Lag-free video streaming architecture.</li>
-                    <li style="margin-bottom: 8px; font-size: 14px; color: var(--gray);"><i class="bi bi-check-circle-fill" style="color: var(--cyan); margin-right: 8px;"></i> <strong>Big Data Analytics:</strong> Faster medical research processing.</li>
-                </ul>
-            </div>
 
-            <!-- SaaS Card -->
-            <div class="card startup-card" style="text-align: left;">
-                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
-                    <div style="width: 60px; height: 60px; background: #e6f6fc; color: var(--cyan); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 28px;">
-                        <i class="bi bi-code-slash"></i>
-                    </div>
-                    <h4 style="margin: 0; font-size: 22px;">SaaS & Software Startups</h4>
-                </div>
-                <p style="margin-bottom: 15px;">Hardware cost ko zero karein aur apni app ko tezi se market mein le kar aayen. Humara DevOps model developers ko un-block karta hai.</p>
-                <ul style="list-style: none; padding: 0;">
-                    <li style="margin-bottom: 8px; font-size: 14px; color: var(--gray);"><i class="bi bi-check-circle-fill" style="color: var(--cyan); margin-right: 8px;"></i> <strong>Zero CapEx:</strong> No physical servers required (Pay-as-you-go).</li>
-                    <li style="margin-bottom: 8px; font-size: 14px; color: var(--gray);"><i class="bi bi-check-circle-fill" style="color: var(--cyan); margin-right: 8px;"></i> <strong>CI/CD Pipelines:</strong> Deploy features multiple times a day.</li>
-                    <li style="margin-bottom: 8px; font-size: 14px; color: var(--gray);"><i class="bi bi-check-circle-fill" style="color: var(--cyan); margin-right: 8px;"></i> <strong>Microservices:</strong> Scalable and crash-resistant app architecture.</li>
-                </ul>
-            </div>
-        </div>
-    </section>
+                    <div class="schematic-flow">
+                        <!-- Step 1: Human Intent -->
+                        <div class="flow-node">
+                            <div>
+                                <div class="node-step-index">PHASE 01</div>
+                                <div class="node-icon">01</div>
+                                <div class="node-name">Human Intent</div>
+                                <div class="node-desc">Raw business objectives, natural language prompts, or webhook triggers.</div>
+                            </div>
+                            <div class="node-metric">SOURCE // EXECUTIVE</div>
+                            <div class="node-connector"></div>
+                        </div>
 
-    <!-- OUR PROCESS -->
-    <section class="section-container" style="background: var(--white); border-radius: 30px; margin-bottom: 40px;">
-        <div class="section-header">
-            <h2>How We Work</h2>
-            <p>A proven, structured approach to modernizing your IT infrastructure.</p>
-        </div>
-        <div class="grid-4">
-            <div class="step-card step-line">
-                <div class="step-number">1</div>
-                <h4>Discover & Audit</h4>
-                <p>We analyze your current architecture, identify bottlenecks, and map out business objectives.</p>
-            </div>
-            <div class="step-card step-line">
-                <div class="step-number">2</div>
-                <h4>Architect</h4>
-                <p>Our engineers design a highly available, secure, and cost-efficient cloud topology.</p>
-            </div>
-            <div class="step-card step-line">
-                <div class="step-number">3</div>
-                <h4>Migrate & Build</h4>
-                <p>We execute the migration with automated pipelines ensuring zero disruption to your users.</p>
-            </div>
-            <div class="step-card">
-                <div class="step-number">4</div>
-                <h4>Optimize</h4>
-                <p>Post-migration, we implement FinOps strategies and 24/7 monitoring to keep systems healthy.</p>
-            </div>
-        </div>
-    </section>
+                        <!-- Step 2: Agent Orchestrator -->
+                        <div class="flow-node">
+                            <div>
+                                <div class="node-step-index">PHASE 02</div>
+                                <div class="node-icon">02</div>
+                                <div class="node-name">AI Orchestrator</div>
+                                <div class="node-desc">Decomposes macro objectives into deterministic directed acyclic graphs (DAG).</div>
+                            </div>
+                            <div class="node-metric">ENGINE // LLM ROUTER</div>
+                            <div class="node-connector"></div>
+                        </div>
 
-    <!-- WHY CHOOSE US -->
-    <section class="section-container">
-        <div class="section-header">
-            <h2>Why Partner With Interstolix?</h2>
-            <p>We don't just host your data; we engineer your success.</p>
-        </div>
-        <div class="grid-3">
-            <div class="card" style="background: var(--bg-color);">
-                <i class="bi bi-patch-check-fill main-icon"></i>
-                <h4>Certified Cloud Architects</h4>
-                <p>Our team holds top-tier certifications from AWS, Microsoft Azure, and Google Cloud Platform.</p>
-            </div>
-            <div class="card" style="background: var(--bg-color);">
-                <i class="bi bi-headset main-icon"></i>
-                <h4>24/7 NOC Support</h4>
-                <p>Our Network Operations Center monitors your critical infrastructure round-the-clock, 365 days a year.</p>
-            </div>
-            <div class="card" style="background: var(--bg-color);">
-                <i class="bi bi-graph-down-arrow main-icon"></i>
-                <h4>Cloud Cost Optimization</h4>
-                <p>We continuously analyze resource utilization to prevent cloud waste, saving clients an average of 30%.</p>
-            </div>
-        </div>
-    </section>
+                        <!-- Step 3: Tool Calling & MCP -->
+                        <div class="flow-node">
+                            <div>
+                                <div class="node-step-index">PHASE 03</div>
+                                <div class="node-icon">03</div>
+                                <div class="node-name">Tool Calling & MCP</div>
+                                <div class="node-desc">Executes external APIs, database SQL queries, and secure Model Context Protocol servers.</div>
+                            </div>
+                            <div class="node-metric">PROTOCOL // MCP v1.0</div>
+                            <div class="node-connector"></div>
+                        </div>
 
-    <!-- TESTIMONIALS -->
-    <section class="section-container">
-        <div class="section-header">
-            <h2>Trusted by Industry Leaders</h2>
-            <p>See what our enterprise clients have to say about our cloud solutions.</p>
-        </div>
-        <div class="grid-3">
-            <div class="testimonial-card">
-                <div class="stars">★★★★★</div>
-                <p class="testimonial-text">"Interstolix completely transformed our deployment cycle. Their DevOps automation reduced our release time from weeks to mere hours."</p>
-                <div class="client-info">
-                    <div class="client-avatar">A</div>
-                    <div class="client-details">
-                        <h5>Ali Raza</h5>
-                        <span>CTO, FinEdge Tech</span>
+                        <!-- Step 4: Enterprise Knowledge -->
+                        <div class="flow-node">
+                            <div>
+                                <div class="node-step-index">PHASE 04</div>
+                                <div class="node-icon">04</div>
+                                <div class="node-name">Knowledge Vectors</div>
+                                <div class="node-desc">Retrieval-Augmented Generation across secure enterprise silos with zero retention leaks.</div>
+                            </div>
+                            <div class="node-metric">STORAGE // HYBRID RAG</div>
+                            <div class="node-connector"></div>
+                        </div>
+
+                        <!-- Step 5: Sub-Agent Swarm -->
+                        <div class="flow-node">
+                            <div>
+                                <div class="node-step-index">PHASE 05</div>
+                                <div class="node-icon">05</div>
+                                <div class="node-name">Specialized Swarm</div>
+                                <div class="node-desc">Autonomous workers collaborate (Researcher, Validator, Coder, Auditor).</div>
+                            </div>
+                            <div class="node-metric">FRAMEWORK // CREW/AUTOGEN</div>
+                            <div class="node-connector"></div>
+                        </div>
+
+                        <!-- Step 6: Verified Outcome -->
+                        <div class="flow-node">
+                            <div>
+                                <div class="node-step-index">PHASE 06</div>
+                                <div class="node-icon">06</div>
+                                <div class="node-name">Business Outcome</div>
+                                <div class="node-desc">Deterministic output delivered into CRM, ERP, codebases, or customer channels.</div>
+                            </div>
+                            <div class="node-metric">VERIFICATION // 99.4% CONFIDENCE</div>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="testimonial-card">
-                <div class="stars">★★★★★</div>
-                <p class="testimonial-text">"The AWS migration was flawless. Zero downtime and their team optimized our architecture to save us 25% on our monthly AWS bill."</p>
-                <div class="client-info">
-                    <div class="client-avatar">S</div>
-                    <div class="client-details">
-                        <h5>Sarah Khan</h5>
-                        <span>VP Engineering, HealthSync</span>
+        </section>
+
+        <!-- ENTERPRISE PARTNERS & STRATEGIC CAPITAL ECOSYSTEM -->
+        <section class="partner-ecosystem-section" id="ecosystem">
+            <div class="ai-container">
+                <!-- Section Header -->
+                <div class="ecosystem-header reveal-on-scroll">
+                    <div class="ecosystem-header-left">
+                        <div class="ecosystem-badge">
+                            <span class="pulse-dot"></span>
+                            <span>VALIDATED ECOSYSTEM &amp; STRATEGIC CAPITAL</span>
+                        </div>
+                        <h2 class="ecosystem-title">Enterprise Infrastructure &amp; Investment Syndicate</h2>
+                        <p class="ecosystem-subtitle">
+                            Interstolix multi-agent swarms operate natively across certified hyperscale cloud infrastructure, validated frontier model providers, and are backed by pioneering institutional AI capital.
+                        </p>
+                    </div>
+                    <div class="ecosystem-header-right">
+                        <div class="telemetry-mode-switch" id="telemetryModeToggle" role="button" tabindex="0" aria-label="Toggle AI Inspection HUD View">
+                            <div class="mode-switch-info">
+                                <span class="mode-switch-title">AI INSPECT HUD</span>
+                                <span class="mode-status-text" id="telemetryStatusText">INTERACTIVE HOVER</span>
+                            </div>
+                            <div class="mode-toggle-track">
+                                <div class="mode-toggle-thumb"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Navigation Filter Bar -->
+                <div class="ecosystem-filter-bar reveal-on-scroll">
+                    <div class="ecosystem-tabs" role="tablist" aria-label="Ecosystem Categories">
+                        <button class="eco-tab active" data-category="all" role="tab" aria-selected="true">
+                            <span class="tab-label">All Alliances</span>
+                            <span class="tab-count">12</span>
+                        </button>
+                        <button class="eco-tab" data-category="cloud" role="tab" aria-selected="false">
+                            <svg class="tab-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                            <span class="tab-label">Cloud Infrastructure</span>
+                            <span class="tab-count">4</span>
+                        </button>
+                        <button class="eco-tab" data-category="models" role="tab" aria-selected="false">
+                            <svg class="tab-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+                            <span class="tab-label">AI &amp; Model Ecosystem</span>
+                            <span class="tab-count">4</span>
+                        </button>
+                        <button class="eco-tab" data-category="investors" role="tab" aria-selected="false">
+                            <svg class="tab-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <span class="tab-label">Strategic Investors</span>
+                            <span class="tab-count new-pill">NEW</span>
+                        </button>
+                    </div>
+                    <div class="ecosystem-view-hint">
+                        <span class="pulse-dot"></span>
+                        <span class="hint-text">Hover card for live AI telemetry node view</span>
+                    </div>
+                </div>
+
+                <!-- Ecosystem Grid -->
+                <div class="ecosystem-grid" id="ecosystemGrid">
+                    <!-- 1. Microsoft Azure (Cloud) -->
+                    <div class="eco-card" data-category="cloud" tabindex="0">
+                        <div class="eco-card-inner">
+                            <div class="eco-scanline"></div>
+                            <div class="eco-radar-glow"></div>
+
+                            <div class="eco-default-view">
+                                <div class="eco-card-top">
+                                    <span class="eco-cat-tag">TIER-1 CLOUD ALLIANCE</span>
+                                    <span class="eco-node-status">
+                                        <span class="status-pulse-dot"></span>
+                                        <span>ONLINE // 14ms</span>
+                                    </span>
+                                </div>
+                                <div class="eco-brand-zone">
+                                    <div class="eco-logo-frame">
+                                        <img src="logos/azure.png" alt="Microsoft Azure" class="eco-logo-img">
+                                    </div>
+                                    <div class="eco-brand-info">
+                                        <h3 class="eco-entity-name">Microsoft Azure</h3>
+                                        <p class="eco-entity-role">Enterprise Cloud &amp; Azure OpenAI Enclaves</p>
+                                    </div>
+                                </div>
+                                <div class="eco-tags-row">
+                                    <span class="eco-spec-tag">Confidential VMs</span>
+                                    <span class="eco-spec-tag">Azure AI Studio</span>
+                                    <span class="eco-spec-tag">FedRAMP High</span>
+                                </div>
+                                <div class="eco-hover-prompt">
+                                    <span class="prompt-text">HOVER TO INITIALIZE AI HUD</span>
+                                    <span class="prompt-icon">&rarr;</span>
+                                </div>
+                            </div>
+
+                            <div class="eco-ai-hud">
+                                <div class="hud-top-bar">
+                                    <div class="hud-inspect-badge">
+                                        <span class="hud-pulse-dot"></span>
+                                        <span>AI TELEMETRY // AZ-EASTUS-01</span>
+                                    </div>
+                                    <span class="hud-status-badge">PASSED 99.99%</span>
+                                </div>
+                                <div class="hud-telemetry-grid">
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">INTEGRATION PROTOCOL</span>
+                                        <span class="hud-metric-value">MCP v1.0 / SSE Direct</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">GATEWAY LATENCY</span>
+                                        <span class="hud-metric-value">14ms [EAST US / EU]</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">AIR-GAP SECURITY</span>
+                                        <span class="hud-metric-value">FedRAMP High / HIPAA</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">SWARM CONCURRENCY</span>
+                                        <span class="hud-metric-value">10,000+ Workers / s</span>
+                                    </div>
+                                </div>
+                                <div class="hud-waveform-strip">
+                                    <span class="hud-wave-label">NEURAL SYNC STREAM</span>
+                                    <div class="hud-waveform-bars">
+                                        <span class="wave-bar wb-1"></span>
+                                        <span class="wave-bar wb-2"></span>
+                                        <span class="wave-bar wb-3"></span>
+                                        <span class="wave-bar wb-4"></span>
+                                        <span class="wave-bar wb-5"></span>
+                                        <span class="wave-bar wb-6"></span>
+                                        <span class="wave-bar wb-7"></span>
+                                        <span class="wave-bar wb-8"></span>
+                                    </div>
+                                    <span class="hud-wave-val">99.98% SYNC</span>
+                                </div>
+                                <div class="hud-footer-meta">
+                                    <span class="hud-hash-code">NODE HASH: 0x8F3B...C79A</span>
+                                    <span class="hud-tier-label">SOC2 TYPE II VERIFIED</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Google Cloud Platform (Cloud) -->
+                    <div class="eco-card" data-category="cloud" tabindex="0">
+                        <div class="eco-card-inner">
+                            <div class="eco-scanline"></div>
+                            <div class="eco-radar-glow"></div>
+
+                            <div class="eco-default-view">
+                                <div class="eco-card-top">
+                                    <span class="eco-cat-tag">STRATEGIC CLOUD ALLIANCE</span>
+                                    <span class="eco-node-status">
+                                        <span class="status-pulse-dot"></span>
+                                        <span>ONLINE // 11ms</span>
+                                    </span>
+                                </div>
+                                <div class="eco-brand-zone">
+                                    <div class="eco-logo-frame">
+                                        <img src="logos/GOO.svg" alt="Google Cloud Platform" class="eco-logo-img">
+                                    </div>
+                                    <div class="eco-brand-info">
+                                        <h3 class="eco-entity-name">Google Cloud</h3>
+                                        <p class="eco-entity-role">Vertex AI &amp; Global TPU Cloud Clusters</p>
+                                    </div>
+                                </div>
+                                <div class="eco-tags-row">
+                                    <span class="eco-spec-tag">Vertex Model Garden</span>
+                                    <span class="eco-spec-tag">TPU v5p Clusters</span>
+                                    <span class="eco-spec-tag">BigQuery Vector</span>
+                                </div>
+                                <div class="eco-hover-prompt">
+                                    <span class="prompt-text">HOVER TO INITIALIZE AI HUD</span>
+                                    <span class="prompt-icon">&rarr;</span>
+                                </div>
+                            </div>
+
+                            <div class="eco-ai-hud">
+                                <div class="hud-top-bar">
+                                    <div class="hud-inspect-badge">
+                                        <span class="hud-pulse-dot"></span>
+                                        <span>AI TELEMETRY // GCP-VERTEX-09</span>
+                                    </div>
+                                    <span class="hud-status-badge">PASSED 99.99%</span>
+                                </div>
+                                <div class="hud-telemetry-grid">
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">INTEGRATION PROTOCOL</span>
+                                        <span class="hud-metric-value">Gemini Function Calling</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">GATEWAY LATENCY</span>
+                                        <span class="hud-metric-value">11ms [GLOBAL FIBER]</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">AIR-GAP SECURITY</span>
+                                        <span class="hud-metric-value">ISO 27001 / VPC Controls</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">SWARM CONCURRENCY</span>
+                                        <span class="hud-metric-value">12,500+ Workers / s</span>
+                                    </div>
+                                </div>
+                                <div class="hud-waveform-strip">
+                                    <span class="hud-wave-label">NEURAL SYNC STREAM</span>
+                                    <div class="hud-waveform-bars">
+                                        <span class="wave-bar wb-1"></span>
+                                        <span class="wave-bar wb-2"></span>
+                                        <span class="wave-bar wb-3"></span>
+                                        <span class="wave-bar wb-4"></span>
+                                        <span class="wave-bar wb-5"></span>
+                                        <span class="wave-bar wb-6"></span>
+                                        <span class="wave-bar wb-7"></span>
+                                        <span class="wave-bar wb-8"></span>
+                                    </div>
+                                    <span class="hud-wave-val">99.99% SYNC</span>
+                                </div>
+                                <div class="hud-footer-meta">
+                                    <span class="hud-hash-code">NODE HASH: 0x4D2A...E81B</span>
+                                    <span class="hud-tier-label">ZERO RETENTION AUDITED</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Amazon Web Services (AWS) (Cloud) -->
+                    <div class="eco-card" data-category="cloud" tabindex="0">
+                        <div class="eco-card-inner">
+                            <div class="eco-scanline"></div>
+                            <div class="eco-radar-glow"></div>
+
+                            <div class="eco-default-view">
+                                <div class="eco-card-top">
+                                    <span class="eco-cat-tag">ADVANCED TIER ALLIANCE</span>
+                                    <span class="eco-node-status">
+                                        <span class="status-pulse-dot"></span>
+                                        <span>ONLINE // 12ms</span>
+                                    </span>
+                                </div>
+                                <div class="eco-brand-zone">
+                                    <div class="eco-logo-frame">
+                                        <img src="logos/AWS.png" alt="Amazon Web Services" class="eco-logo-img">
+                                    </div>
+                                    <div class="eco-brand-info">
+                                        <h3 class="eco-entity-name">Amazon Web Services</h3>
+                                        <p class="eco-entity-role">AWS Bedrock, Trainium &amp; GovCloud Enclaves</p>
+                                    </div>
+                                </div>
+                                <div class="eco-tags-row">
+                                    <span class="eco-spec-tag">AWS Bedrock</span>
+                                    <span class="eco-spec-tag">Trainium2 Clusters</span>
+                                    <span class="eco-spec-tag">PrivateLink</span>
+                                </div>
+                                <div class="eco-hover-prompt">
+                                    <span class="prompt-text">HOVER TO INITIALIZE AI HUD</span>
+                                    <span class="prompt-icon">&rarr;</span>
+                                </div>
+                            </div>
+
+                            <div class="eco-ai-hud">
+                                <div class="hud-top-bar">
+                                    <div class="hud-inspect-badge">
+                                        <span class="hud-pulse-dot"></span>
+                                        <span>AI TELEMETRY // AWS-BEDROCK-04</span>
+                                    </div>
+                                    <span class="hud-status-badge">PASSED 99.99%</span>
+                                </div>
+                                <div class="hud-telemetry-grid">
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">INTEGRATION PROTOCOL</span>
+                                        <span class="hud-metric-value">PrivateLink / MCP Agent</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">GATEWAY LATENCY</span>
+                                        <span class="hud-metric-value">12ms [DIRECT CONNECT]</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">AIR-GAP SECURITY</span>
+                                        <span class="hud-metric-value">SOC 1/2/3 Dedicated VPC</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">SWARM CONCURRENCY</span>
+                                        <span class="hud-metric-value">15,000+ Workers / s</span>
+                                    </div>
+                                </div>
+                                <div class="hud-waveform-strip">
+                                    <span class="hud-wave-label">NEURAL SYNC STREAM</span>
+                                    <div class="hud-waveform-bars">
+                                        <span class="wave-bar wb-1"></span>
+                                        <span class="wave-bar wb-2"></span>
+                                        <span class="wave-bar wb-3"></span>
+                                        <span class="wave-bar wb-4"></span>
+                                        <span class="wave-bar wb-5"></span>
+                                        <span class="wave-bar wb-6"></span>
+                                        <span class="wave-bar wb-7"></span>
+                                        <span class="wave-bar wb-8"></span>
+                                    </div>
+                                    <span class="hud-wave-val">99.99% SYNC</span>
+                                </div>
+                                <div class="hud-footer-meta">
+                                    <span class="hud-hash-code">NODE HASH: 0x1E9C...B44F</span>
+                                    <span class="hud-tier-label">GOVCLOUD COMPLIANT</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. DigitalOcean Cloud (Cloud) -->
+                    <div class="eco-card" data-category="cloud" tabindex="0">
+                        <div class="eco-card-inner">
+                            <div class="eco-scanline"></div>
+                            <div class="eco-radar-glow"></div>
+
+                            <div class="eco-default-view">
+                                <div class="eco-card-top">
+                                    <span class="eco-cat-tag">INFRASTRUCTURE PARTNER</span>
+                                    <span class="eco-node-status">
+                                        <span class="status-pulse-dot"></span>
+                                        <span>ONLINE // 18ms</span>
+                                    </span>
+                                </div>
+                                <div class="eco-brand-zone">
+                                    <div class="eco-logo-frame">
+                                        <img src="logos/DigitalOcean_logo.png" alt="DigitalOcean Cloud" class="eco-logo-img">
+                                    </div>
+                                    <div class="eco-brand-info">
+                                        <h3 class="eco-entity-name">DigitalOcean Cloud</h3>
+                                        <p class="eco-entity-role">High-Density GPU Droplets &amp; Edge Scaling</p>
+                                    </div>
+                                </div>
+                                <div class="eco-tags-row">
+                                    <span class="eco-spec-tag">Paperspace GPUs</span>
+                                    <span class="eco-spec-tag">Fast Edge API</span>
+                                    <span class="eco-spec-tag">Isolated Droplets</span>
+                                </div>
+                                <div class="eco-hover-prompt">
+                                    <span class="prompt-text">HOVER TO INITIALIZE AI HUD</span>
+                                    <span class="prompt-icon">&rarr;</span>
+                                </div>
+                            </div>
+
+                            <div class="eco-ai-hud">
+                                <div class="hud-top-bar">
+                                    <div class="hud-inspect-badge">
+                                        <span class="hud-pulse-dot"></span>
+                                        <span>AI TELEMETRY // DO-GPU-CORE-02</span>
+                                    </div>
+                                    <span class="hud-status-badge">PASSED 99.98%</span>
+                                </div>
+                                <div class="hud-telemetry-grid">
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">INTEGRATION PROTOCOL</span>
+                                        <span class="hud-metric-value">REST / WebSocket Stream</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">GATEWAY LATENCY</span>
+                                        <span class="hud-metric-value">18ms [EDGE PROXIMITY]</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">AIR-GAP SECURITY</span>
+                                        <span class="hud-metric-value">VPC Enclave Isolation</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">SWARM CONCURRENCY</span>
+                                        <span class="hud-metric-value">3,200+ Workers / s</span>
+                                    </div>
+                                </div>
+                                <div class="hud-waveform-strip">
+                                    <span class="hud-wave-label">NEURAL SYNC STREAM</span>
+                                    <div class="hud-waveform-bars">
+                                        <span class="wave-bar wb-1"></span>
+                                        <span class="wave-bar wb-2"></span>
+                                        <span class="wave-bar wb-3"></span>
+                                        <span class="wave-bar wb-4"></span>
+                                        <span class="wave-bar wb-5"></span>
+                                        <span class="wave-bar wb-6"></span>
+                                        <span class="wave-bar wb-7"></span>
+                                        <span class="wave-bar wb-8"></span>
+                                    </div>
+                                    <span class="hud-wave-val">99.94% SYNC</span>
+                                </div>
+                                <div class="hud-footer-meta">
+                                    <span class="hud-hash-code">NODE HASH: 0x7A1F...99D0</span>
+                                    <span class="hud-tier-label">SOC2 TYPE II COMPLIANT</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. OpenAI (AI Models) -->
+                    <div class="eco-card" data-category="models" tabindex="0">
+                        <div class="eco-card-inner">
+                            <div class="eco-scanline"></div>
+                            <div class="eco-radar-glow"></div>
+
+                            <div class="eco-default-view">
+                                <div class="eco-card-top">
+                                    <span class="eco-cat-tag">FOUNDATION MODEL ALLIANCE</span>
+                                    <span class="eco-node-status">
+                                        <span class="status-pulse-dot"></span>
+                                        <span>ONLINE // 19ms</span>
+                                    </span>
+                                </div>
+                                <div class="eco-brand-zone">
+                                    <div class="eco-logo-frame frame-dark">
+                                        <svg class="eco-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="9"/>
+                                            <path d="M12 3a9 9 0 0 1 9 9m-9 9a9 9 0 0 1-9-9"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                            <path d="M12 9v6m-3-3h6"/>
+                                        </svg>
+                                    </div>
+                                    <div class="eco-brand-info">
+                                        <h3 class="eco-entity-name">OpenAI</h3>
+                                        <p class="eco-entity-role">Frontier Reasoning &amp; Deterministic Tool Invocations</p>
+                                    </div>
+                                </div>
+                                <div class="eco-tags-row">
+                                    <span class="eco-spec-tag">o1 / o3 Reasoning</span>
+                                    <span class="eco-spec-tag">Function Calling</span>
+                                    <span class="eco-spec-tag">Enterprise Zero-Data</span>
+                                </div>
+                                <div class="eco-hover-prompt">
+                                    <span class="prompt-text">HOVER TO INITIALIZE AI HUD</span>
+                                    <span class="prompt-icon">&rarr;</span>
+                                </div>
+                            </div>
+
+                            <div class="eco-ai-hud">
+                                <div class="hud-top-bar">
+                                    <div class="hud-inspect-badge">
+                                        <span class="hud-pulse-dot"></span>
+                                        <span>AI TELEMETRY // OAI-FRONTIER-07</span>
+                                    </div>
+                                    <span class="hud-status-badge">PASSED 99.98%</span>
+                                </div>
+                                <div class="hud-telemetry-grid">
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">INTEGRATION PROTOCOL</span>
+                                        <span class="hud-metric-value">Assistants v2 / MCP SSE</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">GATEWAY LATENCY</span>
+                                        <span class="hud-metric-value">19ms [TOKEN STREAM]</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">AIR-GAP SECURITY</span>
+                                        <span class="hud-metric-value">Zero-Data Retention Contract</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">SWARM CONCURRENCY</span>
+                                        <span class="hud-metric-value">8,500+ Swarms Active</span>
+                                    </div>
+                                </div>
+                                <div class="hud-waveform-strip">
+                                    <span class="hud-wave-label">NEURAL SYNC STREAM</span>
+                                    <div class="hud-waveform-bars">
+                                        <span class="wave-bar wb-1"></span>
+                                        <span class="wave-bar wb-2"></span>
+                                        <span class="wave-bar wb-3"></span>
+                                        <span class="wave-bar wb-4"></span>
+                                        <span class="wave-bar wb-5"></span>
+                                        <span class="wave-bar wb-6"></span>
+                                        <span class="wave-bar wb-7"></span>
+                                        <span class="wave-bar wb-8"></span>
+                                    </div>
+                                    <span class="hud-wave-val">99.96% SYNC</span>
+                                </div>
+                                <div class="hud-footer-meta">
+                                    <span class="hud-hash-code">NODE HASH: 0x3C88...F104</span>
+                                    <span class="hud-tier-label">REASONING VALIDATED</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6. Anthropic Claude (AI Models) -->
+                    <div class="eco-card" data-category="models" tabindex="0">
+                        <div class="eco-card-inner">
+                            <div class="eco-scanline"></div>
+                            <div class="eco-radar-glow"></div>
+
+                            <div class="eco-default-view">
+                                <div class="eco-card-top">
+                                    <span class="eco-cat-tag">FOUNDATION MODEL ALLIANCE</span>
+                                    <span class="eco-node-status">
+                                        <span class="status-pulse-dot"></span>
+                                        <span>ONLINE // 16ms</span>
+                                    </span>
+                                </div>
+                                <div class="eco-brand-zone">
+                                    <div class="eco-logo-frame frame-dark">
+                                        <svg class="eco-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                            <polygon points="12 2 15 8 21 9 17 14 18 20 12 17 6 20 7 14 3 9 9 8 12 2"/>
+                                        </svg>
+                                    </div>
+                                    <div class="eco-brand-info">
+                                        <h3 class="eco-entity-name">Anthropic Claude</h3>
+                                        <p class="eco-entity-role">Constitutional AI &amp; 200K Extended Context Swarms</p>
+                                    </div>
+                                </div>
+                                <div class="eco-tags-row">
+                                    <span class="eco-spec-tag">Claude 3.7 Sonnet</span>
+                                    <span class="eco-spec-tag">Computer Use API</span>
+                                    <span class="eco-spec-tag">Context Caching</span>
+                                </div>
+                                <div class="eco-hover-prompt">
+                                    <span class="prompt-text">HOVER TO INITIALIZE AI HUD</span>
+                                    <span class="prompt-icon">&rarr;</span>
+                                </div>
+                            </div>
+
+                            <div class="eco-ai-hud">
+                                <div class="hud-top-bar">
+                                    <div class="hud-inspect-badge">
+                                        <span class="hud-pulse-dot"></span>
+                                        <span>AI TELEMETRY // ANTH-SONNET-03</span>
+                                    </div>
+                                    <span class="hud-status-badge">PASSED 99.99%</span>
+                                </div>
+                                <div class="hud-telemetry-grid">
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">INTEGRATION PROTOCOL</span>
+                                        <span class="hud-metric-value">Claude Tool Use / MCP Host</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">GATEWAY LATENCY</span>
+                                        <span class="hud-metric-value">16ms [CACHE HIT &lt; 8ms]</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">AIR-GAP SECURITY</span>
+                                        <span class="hud-metric-value">Constitutional Guardrails</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">SWARM CONCURRENCY</span>
+                                        <span class="hud-metric-value">9,200+ Swarms Active</span>
+                                    </div>
+                                </div>
+                                <div class="hud-waveform-strip">
+                                    <span class="hud-wave-label">NEURAL SYNC STREAM</span>
+                                    <div class="hud-waveform-bars">
+                                        <span class="wave-bar wb-1"></span>
+                                        <span class="wave-bar wb-2"></span>
+                                        <span class="wave-bar wb-3"></span>
+                                        <span class="wave-bar wb-4"></span>
+                                        <span class="wave-bar wb-5"></span>
+                                        <span class="wave-bar wb-6"></span>
+                                        <span class="wave-bar wb-7"></span>
+                                        <span class="wave-bar wb-8"></span>
+                                    </div>
+                                    <span class="hud-wave-val">99.98% SYNC</span>
+                                </div>
+                                <div class="hud-footer-meta">
+                                    <span class="hud-hash-code">NODE HASH: 0x6E21...A7C5</span>
+                                    <span class="hud-tier-label">PRECISION CERTIFIED</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 7. NVIDIA Inception (AI Models) -->
+                    <div class="eco-card" data-category="models" tabindex="0">
+                        <div class="eco-card-inner">
+                            <div class="eco-scanline"></div>
+                            <div class="eco-radar-glow"></div>
+
+                            <div class="eco-default-view">
+                                <div class="eco-card-top">
+                                    <span class="eco-cat-tag">HARDWARE ACCELERATION</span>
+                                    <span class="eco-node-status">
+                                        <span class="status-pulse-dot"></span>
+                                        <span>ONLINE // 4ms</span>
+                                    </span>
+                                </div>
+                                <div class="eco-brand-zone">
+                                    <div class="eco-logo-frame frame-dark">
+                                        <svg class="eco-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="2" y="2" width="20" height="20" rx="4"/>
+                                            <path d="M7 10h10M7 14h10M10 7v10M14 7v10"/>
+                                        </svg>
+                                    </div>
+                                    <div class="eco-brand-info">
+                                        <h3 class="eco-entity-name">NVIDIA Inception</h3>
+                                        <p class="eco-entity-role">TensorRT-LLM &amp; Blackwell Architecture Acceleration</p>
+                                    </div>
+                                </div>
+                                <div class="eco-tags-row">
+                                    <span class="eco-spec-tag">TensorRT-LLM</span>
+                                    <span class="eco-spec-tag">NIM Microservices</span>
+                                    <span class="eco-spec-tag">CUDA Enterprise</span>
+                                </div>
+                                <div class="eco-hover-prompt">
+                                    <span class="prompt-text">HOVER TO INITIALIZE AI HUD</span>
+                                    <span class="prompt-icon">&rarr;</span>
+                                </div>
+                            </div>
+
+                            <div class="eco-ai-hud">
+                                <div class="hud-top-bar">
+                                    <div class="hud-inspect-badge">
+                                        <span class="hud-pulse-dot"></span>
+                                        <span>AI TELEMETRY // NV-ACCEL-08</span>
+                                    </div>
+                                    <span class="hud-status-badge">PASSED 99.99%</span>
+                                </div>
+                                <div class="hud-telemetry-grid">
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">INTEGRATION PROTOCOL</span>
+                                        <span class="hud-metric-value">Triton Inference Server</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">GATEWAY LATENCY</span>
+                                        <span class="hud-metric-value">4ms [KERNEL LEVEL]</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">AIR-GAP SECURITY</span>
+                                        <span class="hud-metric-value">On-Premises Dedicated Cluster</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">SWARM CONCURRENCY</span>
+                                        <span class="hud-metric-value">25,000+ Inferences / s</span>
+                                    </div>
+                                </div>
+                                <div class="hud-waveform-strip">
+                                    <span class="hud-wave-label">NEURAL SYNC STREAM</span>
+                                    <div class="hud-waveform-bars">
+                                        <span class="wave-bar wb-1"></span>
+                                        <span class="wave-bar wb-2"></span>
+                                        <span class="wave-bar wb-3"></span>
+                                        <span class="wave-bar wb-4"></span>
+                                        <span class="wave-bar wb-5"></span>
+                                        <span class="wave-bar wb-6"></span>
+                                        <span class="wave-bar wb-7"></span>
+                                        <span class="wave-bar wb-8"></span>
+                                    </div>
+                                    <span class="hud-wave-val">100% SYNC</span>
+                                </div>
+                                <div class="hud-footer-meta">
+                                    <span class="hud-hash-code">NODE HASH: 0x9B10...D33E</span>
+                                    <span class="hud-tier-label">CUDA HARDWARE ACCEL</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 8. Meta Llama Enterprise (AI Models) -->
+                    <div class="eco-card" data-category="models" tabindex="0">
+                        <div class="eco-card-inner">
+                            <div class="eco-scanline"></div>
+                            <div class="eco-radar-glow"></div>
+
+                            <div class="eco-default-view">
+                                <div class="eco-card-top">
+                                    <span class="eco-cat-tag">OPEN-WEIGHTS FOUNDATION</span>
+                                    <span class="eco-node-status">
+                                        <span class="status-pulse-dot"></span>
+                                        <span>ONLINE // 6ms</span>
+                                    </span>
+                                </div>
+                                <div class="eco-brand-zone">
+                                    <div class="eco-logo-frame frame-dark">
+                                        <svg class="eco-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M4 12c0-3.3 2.7-6 6-6 2.5 0 4.7 1.5 5.5 3.8.8-2.3 3-3.8 5.5-3.8 3.3 0 6 2.7 6 6s-2.7 6-6 6c-2.5 0-4.7-1.5-5.5-3.8-.8 2.3-3 3.8-5.5 3.8-3.3 0-6-2.7-6-6z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="eco-brand-info">
+                                        <h3 class="eco-entity-name">Meta Llama Enterprise</h3>
+                                        <p class="eco-entity-role">Air-Gapped Private Weights &amp; Local Enclave Inference</p>
+                                    </div>
+                                </div>
+                                <div class="eco-tags-row">
+                                    <span class="eco-spec-tag">Llama 3.3 70B</span>
+                                    <span class="eco-spec-tag">vLLM Serving</span>
+                                    <span class="eco-spec-tag">100% On-Premise</span>
+                                </div>
+                                <div class="eco-hover-prompt">
+                                    <span class="prompt-text">HOVER TO INITIALIZE AI HUD</span>
+                                    <span class="prompt-icon">&rarr;</span>
+                                </div>
+                            </div>
+
+                            <div class="eco-ai-hud">
+                                <div class="hud-top-bar">
+                                    <div class="hud-inspect-badge">
+                                        <span class="hud-pulse-dot"></span>
+                                        <span>AI TELEMETRY // LLAMA-AIRGAP-05</span>
+                                    </div>
+                                    <span class="hud-status-badge">PASSED 100%</span>
+                                </div>
+                                <div class="hud-telemetry-grid">
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">INTEGRATION PROTOCOL</span>
+                                        <span class="hud-metric-value">vLLM Native PagedAttention</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">GATEWAY LATENCY</span>
+                                        <span class="hud-metric-value">6ms [INTERNAL LAN]</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">AIR-GAP SECURITY</span>
+                                        <span class="hud-metric-value">100% Offline / Zero Egress</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">SWARM CONCURRENCY</span>
+                                        <span class="hud-metric-value">14,000+ Local Workers</span>
+                                    </div>
+                                </div>
+                                <div class="hud-waveform-strip">
+                                    <span class="hud-wave-label">NEURAL SYNC STREAM</span>
+                                    <div class="hud-waveform-bars">
+                                        <span class="wave-bar wb-1"></span>
+                                        <span class="wave-bar wb-2"></span>
+                                        <span class="wave-bar wb-3"></span>
+                                        <span class="wave-bar wb-4"></span>
+                                        <span class="wave-bar wb-5"></span>
+                                        <span class="wave-bar wb-6"></span>
+                                        <span class="wave-bar wb-7"></span>
+                                        <span class="wave-bar wb-8"></span>
+                                    </div>
+                                    <span class="hud-wave-val">100% AIR-GAP</span>
+                                </div>
+                                <div class="hud-footer-meta">
+                                    <span class="hud-hash-code">NODE HASH: 0x55FA...2108</span>
+                                    <span class="hud-tier-label">ZERO EXTERNAL EGRESS</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 9. Apex Autonomous Capital (Strategic Investors - NEW) -->
+                    <div class="eco-card" data-category="investors" tabindex="0">
+                        <div class="eco-card-inner">
+                            <div class="eco-scanline"></div>
+                            <div class="eco-radar-glow"></div>
+
+                            <div class="eco-default-view">
+                                <div class="eco-card-top">
+                                    <span class="eco-cat-tag">LEAD INSTITUTIONAL INVESTOR</span>
+                                    <span class="eco-node-status">
+                                        <span class="status-pulse-dot"></span>
+                                        <span>ACTIVE // COHORT 01</span>
+                                    </span>
+                                </div>
+                                <div class="eco-brand-zone">
+                                    <div class="eco-logo-frame frame-dark">
+                                        <svg class="eco-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                            <polygon points="12 2 2 12 12 22 22 12"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </div>
+                                    <div class="eco-brand-info">
+                                        <h3 class="eco-entity-name">Apex Autonomous Capital</h3>
+                                        <p class="eco-entity-role">Autonomous Systems &amp; Multi-Agent Swarm Syndicate</p>
+                                    </div>
+                                </div>
+                                <div class="eco-tags-row">
+                                    <span class="eco-spec-tag">Series Seed Lead</span>
+                                    <span class="eco-spec-tag">$18M Syndicate</span>
+                                    <span class="eco-spec-tag">Board Observer</span>
+                                </div>
+                                <div class="eco-hover-prompt">
+                                    <span class="prompt-text">HOVER TO INITIALIZE AI HUD</span>
+                                    <span class="prompt-icon">&rarr;</span>
+                                </div>
+                            </div>
+
+                            <div class="eco-ai-hud">
+                                <div class="hud-top-bar">
+                                    <div class="hud-inspect-badge">
+                                        <span class="hud-pulse-dot"></span>
+                                        <span>AI TELEMETRY // APEX-CAPITAL-01</span>
+                                    </div>
+                                    <span class="hud-status-badge">LEAD INVESTOR</span>
+                                </div>
+                                <div class="hud-telemetry-grid">
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">FUND MANDATE</span>
+                                        <span class="hud-metric-value">Deterministic Agent Swarms</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">CAPITAL STATUS</span>
+                                        <span class="hud-metric-value">Deployed // Growth Tranche</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">GOVERNANCE AUDIT</span>
+                                        <span class="hud-metric-value">Quarterly Architecture Review</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">PORTFOLIO ACCEL</span>
+                                        <span class="hud-metric-value">Direct Enterprise Distribution</span>
+                                    </div>
+                                </div>
+                                <div class="hud-waveform-strip">
+                                    <span class="hud-wave-label">CAPITAL DEPLOYMENT WAVE</span>
+                                    <div class="hud-waveform-bars">
+                                        <span class="wave-bar wb-1"></span>
+                                        <span class="wave-bar wb-2"></span>
+                                        <span class="wave-bar wb-3"></span>
+                                        <span class="wave-bar wb-4"></span>
+                                        <span class="wave-bar wb-5"></span>
+                                        <span class="wave-bar wb-6"></span>
+                                        <span class="wave-bar wb-7"></span>
+                                        <span class="wave-bar wb-8"></span>
+                                    </div>
+                                    <span class="hud-wave-val">100% COMMITTED</span>
+                                </div>
+                                <div class="hud-footer-meta">
+                                    <span class="hud-hash-code">SYNDICATE: 0xCC71...884F</span>
+                                    <span class="hud-tier-label">TIER-1 INSTITUTIONAL LEAD</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 10. Horizon AI Syndicate (Strategic Investors - NEW) -->
+                    <div class="eco-card" data-category="investors" tabindex="0">
+                        <div class="eco-card-inner">
+                            <div class="eco-scanline"></div>
+                            <div class="eco-radar-glow"></div>
+
+                            <div class="eco-default-view">
+                                <div class="eco-card-top">
+                                    <span class="eco-cat-tag">STRATEGIC SEED BACKER</span>
+                                    <span class="eco-node-status">
+                                        <span class="status-pulse-dot"></span>
+                                        <span>ACTIVE // EXPANSION</span>
+                                    </span>
+                                </div>
+                                <div class="eco-brand-zone">
+                                    <div class="eco-logo-frame frame-dark">
+                                        <svg class="eco-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="10"/>
+                                            <line x1="2" y1="12" x2="22" y2="12"/>
+                                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="eco-brand-info">
+                                        <h3 class="eco-entity-name">Horizon AI Syndicate</h3>
+                                        <p class="eco-entity-role">Model Context Protocol &amp; Multi-Agent Swarm Fund</p>
+                                    </div>
+                                </div>
+                                <div class="eco-tags-row">
+                                    <span class="eco-spec-tag">DeepTech Syndicate</span>
+                                    <span class="eco-spec-tag">Compute Subsidies</span>
+                                    <span class="eco-spec-tag">40+ Enterprise Network</span>
+                                </div>
+                                <div class="eco-hover-prompt">
+                                    <span class="prompt-text">HOVER TO INITIALIZE AI HUD</span>
+                                    <span class="prompt-icon">&rarr;</span>
+                                </div>
+                            </div>
+
+                            <div class="eco-ai-hud">
+                                <div class="hud-top-bar">
+                                    <div class="hud-inspect-badge">
+                                        <span class="hud-pulse-dot"></span>
+                                        <span>AI TELEMETRY // HORIZON-04</span>
+                                    </div>
+                                    <span class="hud-status-badge">DEEPTECH ALLIANCE</span>
+                                </div>
+                                <div class="hud-telemetry-grid">
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">FUND MANDATE</span>
+                                        <span class="hud-metric-value">MCP Protocol &amp; Swarm Tooling</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">CAPITAL STATUS</span>
+                                        <span class="hud-metric-value">Active Co-Investment Cohort</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">GOVERNANCE AUDIT</span>
+                                        <span class="hud-metric-value">Architecture Council Oversight</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">PORTFOLIO ACCEL</span>
+                                        <span class="hud-metric-value">Fortune 1000 Commercial Access</span>
+                                    </div>
+                                </div>
+                                <div class="hud-waveform-strip">
+                                    <span class="hud-wave-label">CAPITAL DEPLOYMENT WAVE</span>
+                                    <div class="hud-waveform-bars">
+                                        <span class="wave-bar wb-1"></span>
+                                        <span class="wave-bar wb-2"></span>
+                                        <span class="wave-bar wb-3"></span>
+                                        <span class="wave-bar wb-4"></span>
+                                        <span class="wave-bar wb-5"></span>
+                                        <span class="wave-bar wb-6"></span>
+                                        <span class="wave-bar wb-7"></span>
+                                        <span class="wave-bar wb-8"></span>
+                                    </div>
+                                    <span class="hud-wave-val">100% COMMITTED</span>
+                                </div>
+                                <div class="hud-footer-meta">
+                                    <span class="hud-hash-code">SYNDICATE: 0x77E2...919D</span>
+                                    <span class="hud-tier-label">DEEPTECH VENTURE BACKED</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 11. Sovereign Compute Fund (Strategic Investors - NEW) -->
+                    <div class="eco-card" data-category="investors" tabindex="0">
+                        <div class="eco-card-inner">
+                            <div class="eco-scanline"></div>
+                            <div class="eco-radar-glow"></div>
+
+                            <div class="eco-default-view">
+                                <div class="eco-card-top">
+                                    <span class="eco-cat-tag">SOVEREIGN TECH CAPITAL</span>
+                                    <span class="eco-node-status">
+                                        <span class="status-pulse-dot"></span>
+                                        <span>ACTIVE // HARDWARE</span>
+                                    </span>
+                                </div>
+                                <div class="eco-brand-zone">
+                                    <div class="eco-logo-frame frame-dark">
+                                        <svg class="eco-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="eco-brand-info">
+                                        <h3 class="eco-entity-name">Sovereign Compute Fund</h3>
+                                        <p class="eco-entity-role">Data Sovereignty, Private Cloud &amp; Air-Gapped AI Capital</p>
+                                    </div>
+                                </div>
+                                <div class="eco-tags-row">
+                                    <span class="eco-spec-tag">H100 GPU Allocations</span>
+                                    <span class="eco-spec-tag">Air-Gap Sovereign Cloud</span>
+                                    <span class="eco-spec-tag">EU/US Trust</span>
+                                </div>
+                                <div class="eco-hover-prompt">
+                                    <span class="prompt-text">HOVER TO INITIALIZE AI HUD</span>
+                                    <span class="prompt-icon">&rarr;</span>
+                                </div>
+                            </div>
+
+                            <div class="eco-ai-hud">
+                                <div class="hud-top-bar">
+                                    <div class="hud-inspect-badge">
+                                        <span class="hud-pulse-dot"></span>
+                                        <span>AI TELEMETRY // SOV-COMPUTE-09</span>
+                                    </div>
+                                    <span class="hud-status-badge">SOVEREIGN TRUST</span>
+                                </div>
+                                <div class="hud-telemetry-grid">
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">FUND MANDATE</span>
+                                        <span class="hud-metric-value">Air-Gapped Sovereign AI Infra</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">CAPITAL STATUS</span>
+                                        <span class="hud-metric-value">Hardware &amp; GPU Reserve Backed</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">GOVERNANCE AUDIT</span>
+                                        <span class="hud-metric-value">ISO 27001 Data Sovereignty</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">PORTFOLIO ACCEL</span>
+                                        <span class="hud-metric-value">Confidential Cloud Clusters</span>
+                                    </div>
+                                </div>
+                                <div class="hud-waveform-strip">
+                                    <span class="hud-wave-label">HARDWARE ALLOCATION STREAM</span>
+                                    <div class="hud-waveform-bars">
+                                        <span class="wave-bar wb-1"></span>
+                                        <span class="wave-bar wb-2"></span>
+                                        <span class="wave-bar wb-3"></span>
+                                        <span class="wave-bar wb-4"></span>
+                                        <span class="wave-bar wb-5"></span>
+                                        <span class="wave-bar wb-6"></span>
+                                        <span class="wave-bar wb-7"></span>
+                                        <span class="wave-bar wb-8"></span>
+                                    </div>
+                                    <span class="hud-wave-val">RESERVED</span>
+                                </div>
+                                <div class="hud-footer-meta">
+                                    <span class="hud-hash-code">SYNDICATE: 0x22A9...B67C</span>
+                                    <span class="hud-tier-label">SOVEREIGN TRUST ACCREDITED</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 12. Enterprise Scale Partners (Strategic Investors - NEW) -->
+                    <div class="eco-card" data-category="investors" tabindex="0">
+                        <div class="eco-card-inner">
+                            <div class="eco-scanline"></div>
+                            <div class="eco-radar-glow"></div>
+
+                            <div class="eco-default-view">
+                                <div class="eco-card-top">
+                                    <span class="eco-cat-tag">EXPANSION CAPITAL</span>
+                                    <span class="eco-node-status">
+                                        <span class="status-pulse-dot"></span>
+                                        <span>ACTIVE // SCALE GTM</span>
+                                    </span>
+                                </div>
+                                <div class="eco-brand-zone">
+                                    <div class="eco-logo-frame frame-dark">
+                                        <svg class="eco-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/>
+                                            <line x1="12" y1="22" x2="12" y2="15.5"/>
+                                            <polyline points="22 8.5 12 15.5 2 8.5"/>
+                                        </svg>
+                                    </div>
+                                    <div class="eco-brand-info">
+                                        <h3 class="eco-entity-name">Enterprise Scale Partners</h3>
+                                        <p class="eco-entity-role">Global Enterprise GTM &amp; C-Level AI Adoption Syndicate</p>
+                                    </div>
+                                </div>
+                                <div class="eco-tags-row">
+                                    <span class="eco-spec-tag">GTM Acceleration</span>
+                                    <span class="eco-spec-tag">Fortune 500 Network</span>
+                                    <span class="eco-spec-tag">Scale Growth</span>
+                                </div>
+                                <div class="eco-hover-prompt">
+                                    <span class="prompt-text">HOVER TO INITIALIZE AI HUD</span>
+                                    <span class="prompt-icon">&rarr;</span>
+                                </div>
+                            </div>
+
+                            <div class="eco-ai-hud">
+                                <div class="hud-top-bar">
+                                    <div class="hud-inspect-badge">
+                                        <span class="hud-pulse-dot"></span>
+                                        <span>AI TELEMETRY // ESP-SCALE-02</span>
+                                    </div>
+                                    <span class="hud-status-badge">SCALE PARTNER</span>
+                                </div>
+                                <div class="hud-telemetry-grid">
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">FUND MANDATE</span>
+                                        <span class="hud-metric-value">Enterprise AI Commercialization</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">CAPITAL STATUS</span>
+                                        <span class="hud-metric-value">Growth Stage Allocation</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">GOVERNANCE AUDIT</span>
+                                        <span class="hud-metric-value">Commercial Strategic Board</span>
+                                    </div>
+                                    <div class="hud-metric-cell">
+                                        <span class="hud-metric-label">PORTFOLIO ACCEL</span>
+                                        <span class="hud-metric-value">Direct Global Client Pipeline</span>
+                                    </div>
+                                </div>
+                                <div class="hud-waveform-strip">
+                                    <span class="hud-wave-label">SCALE TRAJECTORY WAVE</span>
+                                    <div class="hud-waveform-bars">
+                                        <span class="wave-bar wb-1"></span>
+                                        <span class="wave-bar wb-2"></span>
+                                        <span class="wave-bar wb-3"></span>
+                                        <span class="wave-bar wb-4"></span>
+                                        <span class="wave-bar wb-5"></span>
+                                        <span class="wave-bar wb-6"></span>
+                                        <span class="wave-bar wb-7"></span>
+                                        <span class="wave-bar wb-8"></span>
+                                    </div>
+                                    <span class="hud-wave-val">ACTIVE GTM</span>
+                                </div>
+                                <div class="hud-footer-meta">
+                                    <span class="hud-hash-code">SYNDICATE: 0x00F4...338B</span>
+                                    <span class="hud-tier-label">ENTERPRISE EXPANSION LEAD</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ecosystem Trust / Verification Footer Bar -->
+                <div class="ecosystem-footer-bar reveal-on-scroll">
+                    <div class="eco-footer-item">
+                        <span class="eco-footer-num">100%</span>
+                        <span class="eco-footer-txt">Client IP Retention &amp; Dedicated Enclaves</span>
+                    </div>
+                    <div class="eco-footer-divider"></div>
+                    <div class="eco-footer-item">
+                        <span class="eco-footer-num">&lt; 15ms</span>
+                        <span class="eco-footer-txt">Multi-Cloud Ingress / Egress Gateway Latency</span>
+                    </div>
+                    <div class="eco-footer-divider"></div>
+                    <div class="eco-footer-item">
+                        <span class="eco-footer-num">SOC2</span>
+                        <span class="eco-footer-txt">Zero-Data Retention Architecture Standard</span>
                     </div>
                 </div>
             </div>
-            <div class="testimonial-card">
-                <div class="stars">★★★★★</div>
-                <p class="testimonial-text">"Their 24/7 managed support gives us incredible peace of mind. We can finally focus on our product instead of worrying about server crashes."</p>
-                <div class="client-info">
-                    <div class="client-avatar">O</div>
-                    <div class="client-details">
-                        <h5>Omar Tariq</h5>
-                        <span>Founder, E-Retail Network</span>
+        </section>
+
+        <!-- 7 CORE CAPABILITY PILLARS -->
+        <section class="section-spacing">
+            <div class="ai-container">
+                <div class="section-header reveal-on-scroll">
+                    <span class="section-subtitle">CAPABILITIES &amp; SERVICES</span>
+                    <h2 class="section-title">The Seven Pillars of AI Transformation</h2>
+                    <p class="section-desc">
+                        From high-level strategic alignment to production-hardened multi-agent swarms and digital assets, we engineer an end-to-end operational stack.
+                    </p>
+                </div>
+
+                <div class="bento-grid-editorial">
+                    <!-- Pillar 1: Featured Anchor 1 -->
+                    <div class="bento-cell bento-col-6 featured reveal-on-scroll">
+                        <div class="bento-header-tag">
+                            <span>PILLAR // 01</span>
+                            <span class="telemetry-chip"><span class="chip-dot"></span> STRATEGIC AUDIT</span>
+                        </div>
+                        <h3 class="bento-title">Enterprise AI Consulting &amp; Strategy</h3>
+                        <p class="bento-description">
+                            Rigorous technical readiness audits, executive AI governance frameworks, compute budgeting, and measurable ROI modeling to eliminate wasteful trial-and-error.
+                        </p>
+                        <div class="bento-tech-strip">
+                            <span class="ai-badge">Readiness Audits</span>
+                            <span class="ai-badge">ROI Modeling</span>
+                            <span class="ai-badge">Stack Strategy</span>
+                            <span class="ai-badge">Risk Auditing</span>
+                        </div>
+                        <a href="solutions.html#consulting" class="pillar-link">Learn more &rarr;</a>
+                    </div>
+
+                    <!-- Pillar 2: Featured Anchor 2 -->
+                    <div class="bento-cell bento-col-6 featured reveal-on-scroll delay-1">
+                        <div class="bento-header-tag">
+                            <span>PILLAR // 02</span>
+                            <span class="telemetry-chip"><span class="chip-dot"></span> 24/7 AUTOMATION</span>
+                        </div>
+                        <h3 class="bento-title">Production AI Automation &amp; Workflows</h3>
+                        <p class="bento-description">
+                            Re-architect repetitive operations into resilient pipelines using n8n, Make, custom Python worker nodes, and event-driven webhook message brokers.
+                        </p>
+                        <div class="bento-tech-strip">
+                            <span class="ai-badge">n8n Enterprise</span>
+                            <span class="ai-badge">Make Integration</span>
+                            <span class="ai-badge">Python APIs</span>
+                            <span class="ai-badge">Event Brokers</span>
+                        </div>
+                        <a href="solutions.html#automation" class="pillar-link">Learn more &rarr;</a>
+                    </div>
+
+                    <!-- Pillar 3: Technical Triad 1 -->
+                    <div class="bento-cell bento-col-4 reveal-on-scroll">
+                        <div class="bento-header-tag">
+                            <span>PILLAR // 03</span>
+                            <span class="mono text-muted">AUTONOMOUS UNIT</span>
+                        </div>
+                        <h3 class="bento-title">AI Agent Technology</h3>
+                        <p class="bento-description">
+                            Purpose-built single agents capable of reasoning, executing tool functions, querying databases, and fulfilling multi-step business objectives independently.
+                        </p>
+                        <div class="bento-tech-strip">
+                            <span class="ai-badge">LangChain</span>
+                            <span class="ai-badge">Tool Calling</span>
+                            <span class="ai-badge">Memory State</span>
+                        </div>
+                        <a href="solutions.html#agents" class="pillar-link">Learn more &rarr;</a>
+                    </div>
+
+                    <!-- Pillar 4: Technical Triad 2 -->
+                    <div class="bento-cell bento-col-4 reveal-on-scroll delay-1">
+                        <div class="bento-header-tag">
+                            <span>PILLAR // 04</span>
+                            <span class="mono text-muted">SWARM COORDINATION</span>
+                        </div>
+                        <h3 class="bento-title">Agentic AI Orchestration</h3>
+                        <p class="bento-description">
+                            Multi-agent swarms that divide, specialize, cross-examine, and execute complex operations with autonomous error recovery and shared vector buses.
+                        </p>
+                        <div class="bento-tech-strip">
+                            <span class="ai-badge">CrewAI</span>
+                            <span class="ai-badge">AutoGen</span>
+                            <span class="ai-badge">MCP Protocol</span>
+                        </div>
+                        <a href="agentic-ai.html" class="pillar-link">Learn more &rarr;</a>
+                    </div>
+
+                    <!-- Pillar 5: Technical Triad 3 -->
+                    <div class="bento-cell bento-col-4 reveal-on-scroll delay-2">
+                        <div class="bento-header-tag">
+                            <span>PILLAR // 05</span>
+                            <span class="mono text-muted">10X VELOCITY</span>
+                        </div>
+                        <h3 class="bento-title">AI-Aided Engineering &amp; Vibe Coding</h3>
+                        <p class="bento-description">
+                            Accelerate engineering throughput by 10x with spec-driven vibe coding, Claude Code pipelines, Cursor scaffolding, and autonomous bug-fixing agents.
+                        </p>
+                        <div class="bento-tech-strip">
+                            <span class="ai-badge">Vibe Coding</span>
+                            <span class="ai-badge">Claude Code</span>
+                            <span class="ai-badge">Cursor</span>
+                        </div>
+                        <a href="solutions.html#development" class="pillar-link">Learn more &rarr;</a>
+                    </div>
+
+                    <!-- Pillar 6: Foundation Span 1 -->
+                    <div class="bento-cell bento-col-6 reveal-on-scroll">
+                        <div class="bento-header-tag">
+                            <span>PILLAR // 06</span>
+                            <span class="mono text-muted">HUMAN CAPITAL</span>
+                        </div>
+                        <h3 class="bento-title">AI Training &amp; Enterprise Enablement</h3>
+                        <p class="bento-description">
+                            Transform your human workforce into high-leverage AI orchestrators. Custom corporate curriculum, prompt engineering playbooks, and hands-on tooling workshops.
+                        </p>
+                        <div class="bento-tech-strip">
+                            <span class="ai-badge">Executive Workshops</span>
+                            <span class="ai-badge">Developer Labs</span>
+                            <span class="ai-badge">SOP Playbooks</span>
+                        </div>
+                        <a href="solutions.html#training" class="pillar-link">Learn more &rarr;</a>
+                    </div>
+
+                    <!-- Pillar 7: Foundation Span 2 -->
+                    <div class="bento-cell bento-col-6 reveal-on-scroll delay-1">
+                        <div class="bento-header-tag">
+                            <span>PILLAR // 07</span>
+                            <span class="mono text-muted">DIGITAL ASSETS</span>
+                        </div>
+                        <h3 class="bento-title">AI Products &amp; Modular Assets</h3>
+                        <p class="bento-description">
+                            Pre-engineered workflow templates, hardened agent starter kits, production prompt libraries, and architecture blueprints ready for immediate deployment.
+                        </p>
+                        <div class="bento-tech-strip">
+                            <span class="ai-badge">Agent Kits</span>
+                            <span class="ai-badge">n8n Templates</span>
+                            <span class="ai-badge">Starter Packs</span>
+                        </div>
+                        <a href="products.html" class="pillar-link">Explore Marketplace &rarr;</a>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- CTA BANNER -->
-    <section class="section-container" style="padding-bottom: 20px;">
-        <div class="cta-banner">
-            <h2>Ready to Transform Your Infrastructure?</h2>
-            <p>Schedule a free cloud audit with our senior architects and discover how we can optimize your performance, security, and costs.</p>
-            <a href="contact.html" class="cta-btn">Get Your Free Cloud Audit</a>
-        </div>
-    </section>
+        <!-- INTERACTIVE AGENT COORDINATION TERMINAL -->
+        <section class="section-spacing bg-surface-1 border-y-subtle">
+            <div class="ai-container">
+                <div class="section-header">
+                    <span class="section-subtitle">LIVE ORCHESTRATION</span>
+                    <h2 class="section-title">Multi-Agent Swarm In Action</h2>
+                    <p class="section-desc">
+                        See how Interstolix orchestrates collaborative autonomous agents to resolve complex, cross-functional business requests in seconds.
+                    </p>
+                </div>
 
-    <!-- MODERN FOOTER -->
-    <footer class="modern-footer">
-        <div class="footer-grid">
-            <div class="footer-col">
-                <img src="translight1.png" alt="Interstolix" class="footer-logo">
-                <p style="color:var(--gray); font-size: 14px; margin-top: 15px;">Premier Cloud Engineering & DevOps partner for global enterprises.</p>
+                <div class="agent-showcase-box">
+                    <div class="showcase-nav">
+                        <button class="showcase-tab active" data-target="tabPlanner">01 // Orchestrator & Planner</button>
+                        <button class="showcase-tab" data-target="tabResearch">02 // Research & Tool Caller</button>
+                        <button class="showcase-tab" data-target="tabCode">03 // Code Engine & Builder</button>
+                        <button class="showcase-tab" data-target="tabVerify">04 // Verification & Guardrail</button>
+                    </div>
+
+                    <!-- Panel 1 -->
+                    <div class="showcase-panel active" id="tabPlanner">
+                        <div class="panel-grid">
+                            <div>
+                                <div class="node-step-index">ROLE: ORCHESTRATION SUPERVISOR</div>
+                                <h3>Decomposes Goals into Verifiable Sub-Tasks</h3>
+                                <p class="showcase-desc">
+                                    The Orchestrator parses ambiguous business goals, determines the dependency tree, initializes the shared context memory, and provisions tasks to domain-specialized agents.
+                                </p>
+                                <ul class="showcase-list">
+                                    <li>✓ Dynamic task delegation using directed graphs</li>
+                                    <li>✓ State synchronization across distributed workers</li>
+                                    <li>✓ Human-in-the-loop interruption triggers</li>
+                                </ul>
+                            </div>
+                            <div class="panel-terminal">
+                                <div class="terminal-header">
+                                    <div class="terminal-dots">
+                                        <div class="terminal-dot"></div>
+                                        <div class="terminal-dot"></div>
+                                        <div class="terminal-dot"></div>
+                                    </div>
+                                    <div class="terminal-title">orchestrator_agent.py:stdout</div>
+                                </div>
+                                <code>
+                                    [SYS] Ingested goal: "Reconcile Q3 multi-currency revenue and flag anomalies"<br>
+                                    [SYS] Generating task execution plan (4 steps)...<br>
+                                    <span class="terminal-highlight">&gt; Task 1 assigned to ResearchAgent [Fetch Stripe/QuickBooks]</span><br>
+                                    <span class="terminal-highlight">&gt; Task 2 assigned to AnalysisAgent [Variance calculation]</span><br>
+                                    <span class="terminal-highlight">&gt; Task 3 assigned to AuditorAgent [Compliance verification]</span><br>
+                                    <div class="terminal-success">[ORCHESTRATOR] Sub-agent swarm initialized. Latency: 18ms.</div>
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2 -->
+                    <div class="showcase-panel" id="tabResearch">
+                        <div class="panel-grid">
+                            <div>
+                                <div class="node-step-index">ROLE: TOOL SPECIALIST (MCP)</div>
+                                <h3>Executes External Tools & Vector Queries</h3>
+                                <p class="showcase-desc">
+                                    Using the Model Context Protocol (MCP), the tool specialist interacts with enterprise databases, APIs, vector stores, and third-party SaaS services without credential leakage.
+                                </p>
+                                <ul class="showcase-list">
+                                    <li>✓ Model Context Protocol client-server architecture</li>
+                                    <li>✓ Scoped OAuth token retrieval and encryption</li>
+                                    <li>✓ Deterministic parameter validation prior to execution</li>
+                                </ul>
+                            </div>
+                            <div class="panel-terminal">
+                                <div class="terminal-header">
+                                    <div class="terminal-dots"><div class="terminal-dot"></div><div class="terminal-dot"></div><div class="terminal-dot"></div></div>
+                                    <div class="terminal-title">mcp_tool_runner.ts:stdout</div>
+                                </div>
+                                <code>
+                                    [MCP] Calling tool: postgres.execute_query()<br>
+                                    [MCP] Query: SELECT currency, SUM(amount) FROM invoices WHERE status='paid'<br>
+                                    [MCP] 1,482 records returned in 34ms.<br>
+                                    <span class="terminal-highlight">[MCP] Ingesting Pinecone vector similarity for invoice metadata...</span><br>
+                                    <div class="terminal-success">[RESEARCH] Aggregated 100% of financial records. Memory updated.</div>
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 3 -->
+                    <div class="showcase-panel" id="tabCode">
+                        <div class="panel-grid">
+                            <div>
+                                <div class="node-step-index">ROLE: CODE ENGINE & BUILDER</div>
+                                <h3>Generates Production Code & Workflow Scripts</h3>
+                                <p class="showcase-desc">
+                                    The Code Builder synthesizes Python, TypeScript, and SQL scripts on demand, executes them in a secure sandbox, and formats results according to strict schema definitions.
+                                </p>
+                                <ul class="showcase-list">
+                                    <li>✓ Sandboxed Docker runtime execution</li>
+                                    <li>✓ Pydantic structured output enforcement</li>
+                                    <li>✓ Self-healing syntax error correction loops</li>
+                                </ul>
+                            </div>
+                            <div class="panel-terminal">
+                                <div class="terminal-header">
+                                    <div class="terminal-dots"><div class="terminal-dot"></div><div class="terminal-dot"></div><div class="terminal-dot"></div></div>
+                                    <div class="terminal-title">sandbox_builder.py:stdout</div>
+                                </div>
+                                <code>
+                                    [BUILD] Writing reconciliation script into ephemeral container...<br>
+                                    [RUN] Executing variance_analysis.py<br>
+                                    [BUILD] 3 discrepancies detected (&gt;2.5% delta).<br>
+                                    <span class="terminal-highlight">[BUILD] Formatted output to AuditReportSchema (valid JSON)</span><br>
+                                    <div class="terminal-success">[BUILDER] Execution completed without exceptions. Exit code: 0</div>
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 4 -->
+                    <div class="showcase-panel" id="tabVerify">
+                        <div class="panel-grid">
+                            <div>
+                                <div class="node-step-index">ROLE: GUARDRAIL & VERIFIER</div>
+                                <h3>Deterministic Cross-Examination & Safety</h3>
+                                <p class="showcase-desc">
+                                    The Verifier acts as an adversarial critic. It audits sub-agent findings against strict ground-truth constraints, checks for hallucinations, and signs off before final delivery.
+                                </p>
+                                <ul class="showcase-list">
+                                    <li>✓ Hallucination detection & mathematical sanity checks</li>
+                                    <li>✓ PII redaction and enterprise policy validation</li>
+                                    <li>✓ Cryptographic audit log generation for compliance</li>
+                                </ul>
+                            </div>
+                            <div class="panel-terminal">
+                                <div class="terminal-header">
+                                    <div class="terminal-dots"><div class="terminal-dot"></div><div class="terminal-dot"></div><div class="terminal-dot"></div></div>
+                                    <div class="terminal-title">verifier_guardrail.py:stdout</div>
+                                </div>
+                                <code>
+                                    [AUDIT] Checking mathematical sum against source ledgers...<br>
+                                    [AUDIT] Variance diff confirmed: $14,209.11 across 3 accounts.<br>
+                                    [GUARD] PII scan: Clean. Zero unmasked SSNs or CCs.<br>
+                                    <span class="terminal-highlight">[AUDIT] Signed by InterstolixVerifierKey: 0x8F3a...c9B1</span><br>
+                                    <div class="terminal-success">[VERIFIER] Confidence score: 99.8%. Transmitting payload to CFO portal.</div>
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="footer-col">
-                <h5>Company</h5>
-                <ul>
-                    <li><a href="#about">About Us</a></li>
-                    <li><a href="#leadership">Leadership Team</a></li>
-                    <li><a href="#careers">Careers</a></li>
-                </ul>
+        </section>
+
+        <!-- VIBE CODING & SPEED ADVANTAGE -->
+        <section class="section-spacing">
+            <div class="ai-container">
+                <div class="comparison-card">
+                    <div class="section-header text-left mb-0">
+                        <span class="section-subtitle">DEVELOPMENT VELOCITY</span>
+                        <h2 class="section-title">AI-Aided Engineering vs Traditional Development</h2>
+                        <p class="section-desc mb-0">
+                            How our spec-driven vibe coding and agentic scaffolding methodology outpaces legacy software consulting by an order of magnitude.
+                        </p>
+                    </div>
+
+                    <div class="comparison-grid">
+                        <div class="compare-box">
+                            <h4>Legacy Software Consulting <span>[SLOW]</span></h4>
+                            <p class="partner-p">Heavy overhead, manual boilerplate writing, slow iteration cycles.</p>
+                            <ul class="compare-list">
+                                <li>❌ 8 to 16 weeks to build initial functional MVP</li>
+                                <li>❌ Hundreds of hours spent writing repetitive CRUD scaffolding</li>
+                                <li>❌ Manual API testing and manual bug hunt cycles</li>
+                                <li>❌ Expensive billable hours for commoditized code</li>
+                                <li>❌ Brittle documentation written as an afterthought</li>
+                            </ul>
+                        </div>
+
+                        <div class="compare-box featured">
+                            <h4>Interstolix AI-Aided Delivery <span>[10x VELOCITY]</span></h4>
+                            <p class="card-p-primary">Spec-driven architecture, LLM agent scaffolding, human principal oversight.</p>
+                            <ul class="compare-list">
+                                <li>✓ 5 to 14 days to deploy production-grade intelligent MVPs</li>
+                                <li>✓ Agents generate verified type-safe schemas & test suites</li>
+                                <li>✓ Continuous autonomous integration and self-healing tests</li>
+                                <li>✓ High-leverage pricing: pay for real architectural outcome</li>
+                                <li>✓ Living machine-readable architecture and audit schemas</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="footer-col">
-                <h5>Cloud Services</h5>
-                <ul>
-                    <li><a href="#aws">AWS Solutions</a></li>
-                    <li><a href="#azure">Azure Management</a></li>
-                    <li><a href="#gcp">GCP Migration</a></li>
-                </ul>
+        </section>
+
+        <!-- CTA BANNER -->
+        <section class="section-spacing pt-0">
+            <div class="ai-container">
+                <div class="ai-cta-banner">
+                    <div class="hero-meta-badge mb-16">
+                        <span>NEXT STEP</span>
+                    </div>
+                    <h2>Ready to Build Resilient Autonomous AI Systems?</h2>
+                    <p>
+                        Schedule a 45-minute technical strategy consultation with our Principal AI Architects to evaluate your workflows, automation potential, and agentic orchestration roadmap.
+                    </p>
+                    <div class="cta-actions">
+                        <a href="contact.html" class="ai-btn ai-btn-primary">Book an AI Strategy Call</a>
+                        <a href="solutions.html" class="ai-btn ai-btn-secondary">Review Our Solutions</a>
+                    </div>
+                </div>
             </div>
-            <div class="footer-col">
-                <h5>Contact</h5>
-                <ul>
-                    <li><a href="mailto:cloud@interstolix.com"><i class="bi bi-envelope"></i> cloud@interstolix.com</a></li>
-                    <li><a href="tel:+923134490790"><i class="bi bi-telephone"></i> +92 313 4490790</a></li>
-                </ul>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="ai-container">
+            <div class="footer-top">
+                <div class="footer-brand-col">
+                    <a href="index.html" class="brand-link">
+                        <img src="interstolix-logo.png" alt="Interstolix" class="brand-logo-img footer-logo-img">
+                    </a>
+                    <p class="footer-bio">
+                        Elite AI consultancy, enterprise automation, and agentic AI orchestration. Engineering autonomous multi-agent systems that drive verifiable operational outcomes.
+                    </p>
+                    <div class="footer-contact-info">
+                        <div class="footer-contact-row">
+                            <span class="footer-contact-label">HQ</span>
+                            <span class="footer-contact-text">National Science &amp; Technology Park (NSTP) Islamabad</span>
+                        </div>
+                        <div class="footer-contact-row">
+                            <span class="footer-contact-label">TEL</span>
+                            <a href="tel:+923134490790" class="footer-contact-link">+92 3134490790</a>
+                        </div>
+                        <div class="footer-contact-row">
+                            <span class="footer-contact-label">EMAIL</span>
+                            <a href="mailto:support@interstolix.com" class="footer-contact-link">support@interstolix.com</a>
+                        </div>
+                    </div>
+                    <div class="footer-tagline">MINIMAL // INTELLIGENT // DETERMINISTIC</div>
+                </div>
+
+                <div class="footer-nav-col">
+                    <div class="footer-col-title">Solutions</div>
+                    <ul class="footer-links">
+                        <li><a href="solutions.html#consulting">AI Consulting & Strategy</a></li>
+                        <li><a href="solutions.html#automation">AI Automation (n8n/Make)</a></li>
+                        <li><a href="solutions.html#agents">AI Agent Technology</a></li>
+                        <li><a href="agentic-ai.html">Agentic AI Orchestration</a></li>
+                        <li><a href="solutions.html#development">AI-Aided Development</a></li>
+                        <li><a href="solutions.html#training">AI Training & Enablement</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-nav-col">
+                    <div class="footer-col-title">Architecture</div>
+                    <ul class="footer-links">
+                        <li><a href="agentic-ai.html#mcp">Model Context Protocol</a></li>
+                        <li><a href="agentic-ai.html#swarms">Multi-Agent Swarms</a></li>
+                        <li><a href="security.html">Zero-Hallucination Guardrails</a></li>
+                        <li><a href="security.html#privacy">Data Privacy & Isolation</a></li>
+                        <li><a href="how-we-work.html">7-Phase Execution Timeline</a></li>
+                        <li><a href="products.html">Digital Products Marketplace</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-nav-col">
+                    <div class="footer-col-title">Company</div>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Interstolix</a></li>
+                        <li><a href="about.html#ethos">Engineering Philosophy</a></li>
+                        <li><a href="industries.html">Industries & Use Cases</a></li>
+                        <li><a href="security.html">Security & Governance</a></li>
+                        <li><a href="contact.html">Book Strategy Session</a></li>
+                    </ul>
+                </div>
             </div>
-        </div>
-        <div class="footer-bottom">
-            <span>&copy; 2026 Interstolix LLC. All rights reserved.</span>
-            <span>Cloud Excellence Guaranteed</span>
+
+            <div class="footer-bottom">
+                <div class="footer-copy">&copy; 2026 Interstolix AI Systems. All rights reserved. Built with strict monochrome engineering standards.</div>
+                <div class="footer-bottom-links">
+                    <a href="security.html">Privacy Policy</a>
+                    <a href="security.html#terms">Enterprise Terms</a>
+                    <a href="contact.html">Support</a>
+                </div>
+            </div>
         </div>
     </footer>
 
-    <!-- EXPERT CHATBOX IMPLEMENTATION -->
-    <div class="chat-widget">
-        
-        <div class="chat-window" id="chatWindow">
-            <div class="chat-header">
-                <div class="chat-header-info">
-                    <h4>Cloud Expert Support</h4>
-                    <p><span class="pulse-dot" style="animation: none; width: 6px; height: 6px;"></span> Typically replies in 5 mins</p>
-                </div>
-                <div class="chat-header-actions">
-                    <button class="chat-end-btn" id="chatEndBtn" title="End Chat">End Chat</button>
-                    <button class="chat-close" id="chatCloseBtn" title="Close">&times;</button>
-                </div>
-            </div>
-
-            <!-- Stage 1: Lead Capture Form -->
-            <div class="chat-body chat-form-view" id="chatFormView">
-                <p>Welcome to Interstolix! Please provide your details so our Cloud Architect can assist you better.</p>
-                <form id="chatLeadForm">
-                    <div class="chat-input-group">
-                        <input type="text" id="chatName" placeholder="Your Name" required>
-                    </div>
-                    <div class="chat-input-group">
-                        <input type="email" id="chatEmail" placeholder="Email Address" required>
-                    </div>
-                    <div class="chat-input-group">
-                        <input type="tel" id="chatPhone" placeholder="Phone Number" required>
-                    </div>
-                    <div class="chat-input-group">
-                        <textarea id="chatInitialMsg" placeholder="How can we help with your infrastructure?" rows="3" required></textarea>
-                    </div>
-                    <button type="submit" class="chat-submit-btn">Start Chat</button>
-                </form>
-            </div>
-
-            <!-- Stage 2: Active Chat Interface -->
-            <div class="chat-body chat-active-view" id="chatActiveView">
-                <div class="chat-messages" id="chatMessagesBox"></div>
-                <div class="chat-input-area">
-                    <input type="text" id="chatMessageInput" placeholder="Type your message...">
-                    <button class="chat-send-btn" id="chatSendBtn"><i class="bi bi-send-fill"></i></button>
-                </div>
-            </div>
-        </div>
-
-        <button class="chat-toggle" id="chatToggleBtn">
-            <div class="ping-ring" id="chatPingRing"></div>
-            <span class="notification-badge" id="chatBadge">1</span>
-            <i class="bi bi-chat-dots-fill"></i>
-        </button>
-    </div>
-
-    <!-- JAVASCRIPT LOGIC -->
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            
-            // --- Mobile Menu & Dropdown Logic ---
-            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-            const mainNav = document.getElementById('mainNav');
-            const dropdownToggles = document.querySelectorAll('.nav-item > a');
-            
-            // Main menu toggle
-            mobileMenuBtn.addEventListener('click', () => {
-                mainNav.classList.toggle('mobile-active');
-                const icon = mobileMenuBtn.querySelector('i');
-                if(mainNav.classList.contains('mobile-active')) {
-                    icon.classList.remove('bi-list');
-                    icon.classList.add('bi-x-lg');
-                } else {
-                    icon.classList.remove('bi-x-lg');
-                    icon.classList.add('bi-list');
-                }
-            });
-
-            // Mobile Dropdown Tap Logic
-            dropdownToggles.forEach(toggle => {
-                toggle.addEventListener('click', function(e) {
-                    if(window.innerWidth <= 1150) {
-                        const dropdown = this.nextElementSibling;
-                        if(dropdown && dropdown.classList.contains('dropdown-menu')) {
-                            e.preventDefault(); 
-                            
-                            document.querySelectorAll('.nav-item').forEach(item => {
-                                if(item !== this.parentElement) {
-                                    item.classList.remove('active-dropdown');
-                                }
-                            });
-                            
-                            this.parentElement.classList.toggle('active-dropdown');
-                        }
-                    }
-                });
-            });
-
-            // --- Chatbox Logic ---
-            const toggleBtn = document.getElementById('chatToggleBtn');
-            const chatWindow = document.getElementById('chatWindow');
-            const closeBtn = document.getElementById('chatCloseBtn');
-            const endBtn = document.getElementById('chatEndBtn');
-            const pingRing = document.getElementById('chatPingRing');
-            const badge = document.getElementById('chatBadge');
-            
-            const formView = document.getElementById('chatFormView');
-            const activeView = document.getElementById('chatActiveView');
-            const leadForm = document.getElementById('chatLeadForm');
-            
-            const messagesBox = document.getElementById('chatMessagesBox');
-            const msgInput = document.getElementById('chatMessageInput');
-            const sendBtn = document.getElementById('chatSendBtn');
-
-            let userName = "";
-
-            toggleBtn.addEventListener('click', () => {
-                chatWindow.classList.toggle('active');
-                pingRing.style.display = 'none';
-                badge.style.display = 'none';
-            });
-
-            closeBtn.addEventListener('click', () => {
-                chatWindow.classList.remove('active');
-            });
-
-            leadForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                userName = document.getElementById('chatName').value;
-                const initialMsg = document.getElementById('chatInitialMsg').value;
-
-                formView.style.display = 'none';
-                activeView.style.display = 'flex';
-                endBtn.style.display = 'block';
-
-                messagesBox.innerHTML = '';
-
-                appendMessage(initialMsg, 'user');
-
-                setTimeout(() => {
-                    appendMessage(`Hello ${userName}! 👋 I'm reviewing your request regarding your infrastructure. Give me just a moment.`, 'agent');
-                }, 1000);
-            });
-
-            endBtn.addEventListener('click', () => {
-                if(confirm("Are you sure you want to end this chat?")) {
-                    activeView.style.display = 'none';
-                    formView.style.display = 'block';
-                    endBtn.style.display = 'none';
-                    messagesBox.innerHTML = '';
-                    leadForm.reset();
-                    chatWindow.classList.remove('active');
-                }
-            });
-
-            function appendMessage(text, sender) {
-                const msgDiv = document.createElement('div');
-                msgDiv.classList.add('chat-msg');
-                msgDiv.classList.add(sender === 'user' ? 'msg-user' : 'msg-agent');
-                msgDiv.textContent = text;
-                messagesBox.appendChild(msgDiv);
-                messagesBox.scrollTop = messagesBox.scrollHeight;
-            }
-
-            function sendMessage() {
-                const text = msgInput.value.trim();
-                if(text !== "") {
-                    appendMessage(text, 'user');
-                    msgInput.value = '';
-
-                    setTimeout(() => {
-                        appendMessage("Thanks for sharing. Our senior cloud architect will connect with you on your provided email/phone shortly to discuss this in detail.", 'agent');
-                    }, 1500);
-                }
-            }
-
-            sendBtn.addEventListener('click', sendMessage);
-            msgInput.addEventListener('keypress', (e) => {
-                if(e.key === 'Enter') sendMessage();
-            });
-        });
-    </script>
+    <!-- Core Scripts -->
+    <script src="js/ai-canvas.js"></script>
+    <script src="js/ai-main.js"></script>
 </body>
 </html>

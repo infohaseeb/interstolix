@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic AI Orchestration & Multi-Agent Swarms | INTERSTOLIX</title>
+    <meta name="description" content="Deep dive into enterprise Agentic AI: Multi-agent coordination, Model Context Protocol (MCP), CrewAI, AutoGen, and autonomous supervisor-worker architectures.">
+    <meta name="keywords" content="Agentic AI, Multi-Agent Swarms, CrewAI, AutoGen, Model Context Protocol, MCP, Autonomous AI Systems, AI Orchestration">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Agentic AI Orchestration Architecture | INTERSTOLIX">
+    <meta property="og:description" content="Engineering autonomous multi-agent coordination, tool execution via Model Context Protocol, and enterprise guardrails.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://interstolix.com/agentic-ai.html">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets (Zero Inline CSS) -->
+    <link rel="stylesheet" href="css/ai-core.css">
+    <link rel="stylesheet" href="css/ai-pages.css">
+</head>
+<body>
+    <!-- GLOBAL NEURAL NETWORK CANVAS -->
+    <canvas id="neural-bg-canvas"></canvas>
+
+    <!-- MAGNETIC CUSTOM CURSOR -->
+    <div id="cursor-core"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- SITE HEADER -->
+    <!-- SITE HEADER -->
+    <header class="site-header" id="siteHeader">
+        <div class="ai-container header-inner">
+            <a href="index.html" class="brand-link" aria-label="Interstolix AI Homepage">
+                <img src="interstolix-logo.png" alt="Interstolix" class="brand-logo-img">
+                <div class="brand-status-chip">
+                    <span class="status-pulse-dot"></span>
+                    <span class="status-chip-text">SYS // AGENTIC AI</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Pill Dock -->
+            <nav class="desktop-nav" aria-label="Primary Navigation">
+                <div class="nav-pill-dock">
+                    <div class="nav-item-dropdown" id="solutionsDropdown">
+                        <a href="solutions.html" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+                            <span>Solutions</span>
+                            <svg class="dropdown-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                        <div class="dropdown-menu mega-dropdown" role="menu">
+                            <div class="dropdown-meta-bar">
+                                <span class="dropdown-meta-tag">// CAPABILITY TIERS</span>
+                                <span class="dropdown-meta-note">Enterprise Grade</span>
+                            </div>
+                            <div class="dropdown-grid">
+                                <a href="solutions.html#consulting" class="dropdown-card" role="menuitem">
+                                    <div class="dropdown-card-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/></svg>
+                                    </div>
+                                    <div class="dropdown-card-text">
+                                        <span class="dropdown-card-title">AI Consulting</span>
+                                        <span class="dropdown-card-desc">Readiness audits, ROI modeling, and 12-mo roadmaps</span>
+                                    </div>
+                                </a>
+                                <a href="solutions.html#automation" class="dropdown-card" role="menuitem">
+                                    <div class="dropdown-card-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                    </div>
+                                    <div class="dropdown-card-text">
+                                        <span class="dropdown-card-title">AI Automation</span>
+                                        <span class="dropdown-card-desc">n8n, Make, and deterministic pipelines</span>
+                                    </div>
+                                </a>
+                                <a href="solutions.html#agents" class="dropdown-card" role="menuitem">
+                                    <div class="dropdown-card-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+                                    </div>
+                                    <div class="dropdown-card-text">
+                                        <span class="dropdown-card-title">AI Agent Technology</span>
+                                        <span class="dropdown-card-desc">Autonomous single-agent execution tools</span>
+                                    </div>
+                                </a>
+                                <a href="agentic-ai.html" class="dropdown-card" role="menuitem">
+                                    <div class="dropdown-card-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                                    </div>
+                                    <div class="dropdown-card-text">
+                                        <span class="dropdown-card-title">Agentic Orchestration</span>
+                                        <span class="dropdown-card-desc">Multi-agent swarms, CrewAI, AutoGen & MCP</span>
+                                    </div>
+                                </a>
+                                <a href="solutions.html#development" class="dropdown-card" role="menuitem">
+                                    <div class="dropdown-card-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                                    </div>
+                                    <div class="dropdown-card-text">
+                                        <span class="dropdown-card-title">AI-Aided Development</span>
+                                        <span class="dropdown-card-desc">Vibe coding, spec-driven rapid prototypes</span>
+                                    </div>
+                                </a>
+                                <a href="solutions.html#training" class="dropdown-card" role="menuitem">
+                                    <div class="dropdown-card-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                                    </div>
+                                    <div class="dropdown-card-text">
+                                        <span class="dropdown-card-title">Training & Enablement</span>
+                                        <span class="dropdown-card-desc">Upskilling internal engineering teams</span>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="dropdown-footer">
+                                <span class="dropdown-footer-badge">SLA 99.9% DETERMINISTIC</span>
+                                <a href="how-we-work.html" class="dropdown-footer-link">
+                                    <span>Explore 7-Phase Execution Timeline</span>
+                                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6H9.5M9.5 6L6.5 3M9.5 6L6.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="agentic-ai.html" class="nav-link active">
+                        <span>Agentic AI</span>
+                        <span class="nav-spark-badge">SWARMS</span>
+                    </a>
+                    <a href="industries.html" class="nav-link"><span>Industries</span></a>
+                    <a href="products.html" class="nav-link"><span>Products</span></a>
+                    <a href="how-we-work.html" class="nav-link"><span>How We Work</span></a>
+                    <a href="security.html" class="nav-link"><span>Security</span></a>
+                    <a href="about.html" class="nav-link"><span>About</span></a>
+                </div>
+            </nav>
+
+            <div class="header-actions">
+                <a href="contact.html" class="nav-cta-btn">
+                    <span class="cta-text">Book Strategy Call</span>
+                    <svg class="cta-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2.5 6H9.5M9.5 6L6.5 3M9.5 6L6.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span class="toggle-bar bar-1"></span>
+                    <span class="toggle-bar bar-2"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MODERN MOBILE DRAWER -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+        <div class="mobile-drawer-backdrop" id="drawerBackdrop"></div>
+        <div class="mobile-drawer-sheet">
+            <div class="mobile-drawer-header">
+                <div class="drawer-brand">
+                    <img src="interstolix-logo.png" alt="Interstolix" class="brand-logo-img">
+                    <span class="drawer-status-chip">SYS // v2.6</span>
+                </div>
+                <button class="drawer-close-btn" id="drawerClose" aria-label="Close navigation">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <nav class="mobile-drawer-nav">
+                <div class="mobile-nav-group-label">// PLATFORM NAVIGATION</div>
+                <a href="index.html" class="mobile-link">
+                    <span class="mobile-link-text">Home</span>
+                    <span class="mobile-link-sub">AI Systems Overview</span>
+                </a>
+
+                <!-- Mobile Accordion for Solutions -->
+                <div class="mobile-accordion">
+                    <button class="mobile-accordion-toggle" id="mobileSolutionsToggle" aria-expanded="false">
+                        <div class="accordion-title-wrap">
+                            <span class="mobile-link-text">Solutions</span>
+                            <span class="mobile-link-sub">6 Core Capability Tiers</span>
+                        </div>
+                        <svg class="mobile-accordion-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="mobile-accordion-content" id="mobileSolutionsContent">
+                        <a href="solutions.html#consulting" class="mobile-sublink">
+                            <span class="sublink-dot"></span>
+                            <span>AI Consulting & Audits</span>
+                        </a>
+                        <a href="solutions.html#automation" class="mobile-sublink">
+                            <span class="sublink-dot"></span>
+                            <span>AI Automation Pipelines</span>
+                        </a>
+                        <a href="solutions.html#agents" class="mobile-sublink">
+                            <span class="sublink-dot"></span>
+                            <span>AI Agent Technology</span>
+                        </a>
+                        <a href="agentic-ai.html" class="mobile-sublink">
+                            <span class="sublink-dot"></span>
+                            <span>Agentic AI Orchestration</span>
+                        </a>
+                        <a href="solutions.html#development" class="mobile-sublink">
+                            <span class="sublink-dot"></span>
+                            <span>AI-Aided Development</span>
+                        </a>
+                        <a href="solutions.html#training" class="mobile-sublink">
+                            <span class="sublink-dot"></span>
+                            <span>Corporate Training</span>
+                        </a>
+                    </div>
+                </div>
+
+                <a href="agentic-ai.html" class="mobile-link active">
+                    <div class="mobile-link-badge-row">
+                        <span class="mobile-link-text">Agentic AI</span>
+                        <span class="nav-spark-badge">SWARMS</span>
+                    </div>
+                    <span class="mobile-link-sub">Multi-agent swarms & MCP</span>
+                </a>
+                <a href="industries.html" class="mobile-link">
+                    <span class="mobile-link-text">Industries</span>
+                    <span class="mobile-link-sub">Enterprise verticals & case studies</span>
+                </a>
+                <a href="products.html" class="mobile-link">
+                    <span class="mobile-link-text">Products</span>
+                    <span class="mobile-link-sub">Digital workflow blueprints & kits</span>
+                </a>
+                <a href="how-we-work.html" class="mobile-link">
+                    <span class="mobile-link-text">How We Work</span>
+                    <span class="mobile-link-sub">7-Phase Execution Timeline</span>
+                </a>
+                <a href="security.html" class="mobile-link">
+                    <span class="mobile-link-text">Security</span>
+                    <span class="mobile-link-sub">Governance, zero-data retention</span>
+                </a>
+                <a href="about.html" class="mobile-link">
+                    <span class="mobile-link-text">About</span>
+                    <span class="mobile-link-sub">Engineering philosophy & manifesto</span>
+                </a>
+            </nav>
+
+            <div class="mobile-drawer-footer">
+                <a href="contact.html" class="nav-cta-btn mobile-drawer-cta">
+                    <span>Book Strategy Call</span>
+                    <svg class="cta-arrow" width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2.5 6H9.5M9.5 6L6.5 3M9.5 6L6.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <div class="drawer-contact-meta">
+                    <span class="drawer-meta-line">Direct: architects@interstolix.com</span>
+                    <span class="drawer-meta-line">24-Hour Architecture Response SLA</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!-- BESPOKE SWARM TOPOLOGY HERO -->
+        <section class="page-hero">
+            <div class="ai-container">
+                <div class="hero-split-bespoke">
+                    <div class="page-hero-content reveal-on-scroll">
+                        <div class="hero-meta-badge">
+                            <span class="pulse-dot"></span>
+                            <span>TECHNICAL ARCHITECTURE SPECIFICATION</span>
+                        </div>
+                        <h1>Agentic AI: The Shift From Prompts to Autonomous Coordination</h1>
+                        <p>
+                            Passive language models answer questions. Agentic AI swarms plan, execute tools, cross-verify results, and achieve high-stakes enterprise objectives autonomously with human oversight.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="contact.html" class="ai-btn ai-btn-primary">Deploy Swarm Architecture</a>
+                            <a href="#topologies" class="ai-btn ai-btn-secondary">Explore Protocols</a>
+                        </div>
+                    </div>
+
+                    <!-- Bespoke Swarm Topology Switcher Console -->
+                    <div class="hero-console-frame reveal-on-scroll delay-2">
+                        <div class="hero-console-header">
+                            <div class="console-dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <div class="mono">SWARM TOPOLOGY WORKBENCH // v2.4</div>
+                        </div>
+                        <div class="hero-console-body">
+                            <!-- Topology Selector Nav -->
+                            <div class="topology-switcher-nav" role="tablist">
+                                <button class="topology-btn active" data-topology="hierarchical" role="tab" aria-selected="true">Hierarchical</button>
+                                <button class="topology-btn" data-topology="mesh" role="tab" aria-selected="false">Swarm Mesh</button>
+                                <button class="topology-btn" data-topology="supervisor" role="tab" aria-selected="false">Supervisor Loop</button>
+                                <button class="topology-btn" data-topology="dag" role="tab" aria-selected="false">Event DAG</button>
+                            </div>
+
+                            <!-- Live Schematic Viewport -->
+                            <div class="topology-viewport-card">
+                                <div id="topologyVisualContainer">
+                                    <div class="topo-node coordinator">
+                                        <div class="mono">[Supervisor Node]</div>
+                                        <div class="text-secondary">GPT-4o / Claude 3.5 Sonnet</div>
+                                    </div>
+                                    <div class="topo-arrow">&darr; &darr;</div>
+                                    <div class="schematic-flow">
+                                        <div class="topo-node"><span>Agent: Research</span></div>
+                                        <div class="topo-node"><span>Agent: Code Gen</span></div>
+                                        <div class="topo-node"><span>Agent: QA Audit</span></div>
+                                    </div>
+                                </div>
+                                <div class="topology-telemetry-status">
+                                    <span id="topologyDescText">Root supervisor dynamically decomposes high-level goals into DAG tasks.</span>
+                                    <span class="telemetry-chip" id="topologyMetricVal">Latency: 140ms // Accuracy: 99.4%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CORE PARADIGM COMPARISON -->
+        <section class="section-spacing">
+            <div class="ai-container">
+                <div class="section-header">
+                    <span class="section-subtitle">ARCHITECTURAL EVOLUTION</span>
+                    <h2 class="section-title">Generative AI vs Agentic AI</h2>
+                    <p class="section-desc">
+                        Why forward-thinking enterprises are leaving static single-prompt completions behind.
+                    </p>
+                </div>
+
+                <div class="ai-grid-2">
+                    <div class="ai-card card-border-subtle">
+                        <span class="layer-label">TRADITIONAL GENERATIVE AI (2022-2024)</span>
+                        <h3 class="card-title-spaced">Passive Prompt & Response</h3>
+                        <p class="card-p-spaced">
+                            A human user enters a prompt, and a single model generates text based on its training weights. If it encounters missing information or a logic error, it hallucinates.
+                        </p>
+                        <ul class="feature-list-muted">
+                            <li>✕ Single-turn execution without iterative reflection</li>
+                            <li>✕ Blind to external databases and live system states</li>
+                            <li>✕ No ability to trigger transactional actions or APIs</li>
+                            <li>✕ Severe hallucination risk in complex business domains</li>
+                        </ul>
+                    </div>
+
+                    <div class="ai-card border-contrast bg-surface-2">
+                        <span class="layer-label text-primary-white">INTERSTOLIX AGENTIC AI (CURRENT PARADIGM)</span>
+                        <h3 class="card-title-spaced">Autonomous Goal-Seeking Swarms</h3>
+                        <p class="card-p-primary">
+                            An executive defines a target goal. Specialized autonomous agents break down tasks, call APIs via MCP, verify facts against SQL/RAG, and self-correct errors until the goal is achieved.
+                        </p>
+                        <ul class="feature-list-primary">
+                            <li>✓ Multi-agent delegation with supervisor oversight</li>
+                            <li>✓ Model Context Protocol (MCP) standardized tool calling</li>
+                            <li>✓ Deterministic verification and mathematical sanity checks</li>
+                            <li>✓ Sandboxed code execution and self-healing error loops</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- THE 5-LAYER AGENTIC STACK -->
+        <section class="section-spacing bg-surface-1">
+            <div class="ai-container">
+                <div class="section-header">
+                    <span class="section-subtitle">SYSTEM ARCHITECTURE</span>
+                    <h2 class="section-title">The Interstolix 5-Layer Agentic Stack</h2>
+                    <p class="section-desc">
+                        Our battle-tested enterprise architecture for high-consequence autonomous operations.
+                    </p>
+                </div>
+
+                <div class="arch-diagram-card">
+                    <div class="arch-layer-stack">
+                        <!-- Layer 1 -->
+                        <div class="arch-layer">
+                            <div class="layer-info">
+                                <span class="layer-label">LAYER 01 // SUPERVISOR & DECOMPOSITION</span>
+                                <div class="layer-title">Goal Decomposition & Task Graph Engine</div>
+                                <div class="layer-desc">Decomposes macro business goals into Directed Acyclic Graphs (DAGs) and assigns sub-tasks to domain agents.</div>
+                            </div>
+                            <div class="layer-techs">
+                                <span class="ai-badge">LangGraph</span>
+                                <span class="ai-badge">CrewAI Supervisor</span>
+                            </div>
+                        </div>
+
+                        <!-- Layer 2 -->
+                        <div class="arch-layer">
+                            <div class="layer-info">
+                                <span class="layer-label">LAYER 02 // STATE & MEMORY FABRIC</span>
+                                <div class="layer-title">Distributed Context & Hybrid RAG Recall</div>
+                                <div class="layer-desc">Shared semantic memory across swarms, sliding-window session caching, and zero-leakage vector retrieval.</div>
+                            </div>
+                            <div class="layer-techs">
+                                <span class="ai-badge">Redis State</span>
+                                <span class="ai-badge">Pinecone</span>
+                                <span class="ai-badge">Qdrant</span>
+                            </div>
+                        </div>
+
+                        <!-- Layer 3 -->
+                        <div class="arch-layer">
+                            <div class="layer-info">
+                                <span class="layer-label">LAYER 03 // TOOL INTEGRATION</span>
+                                <div class="layer-title">Model Context Protocol (MCP) Client-Server</div>
+                                <div class="layer-desc">Anthropic's standardized protocol for secure, authenticated communication between agents and enterprise tools.</div>
+                            </div>
+                            <div class="layer-techs">
+                                <span class="ai-badge">MCP v1.0</span>
+                                <span class="ai-badge">OAuth 2.0</span>
+                                <span class="ai-badge">OpenAPI</span>
+                            </div>
+                        </div>
+
+                        <!-- Layer 4 -->
+                        <div class="arch-layer">
+                            <div class="layer-info">
+                                <span class="layer-label">LAYER 04 // EXECUTION SANDBOX</span>
+                                <div class="layer-title">Isolated Container Runtime & Code Engine</div>
+                                <div class="layer-desc">Ephemeral Docker micro-containers executing Python, SQL, and data processing with strictly bounded system access.</div>
+                            </div>
+                            <div class="layer-techs">
+                                <span class="ai-badge">Docker</span>
+                                <span class="ai-badge">gVisor</span>
+                                <span class="ai-badge">AWS Firecracker</span>
+                            </div>
+                        </div>
+
+                        <!-- Layer 5 -->
+                        <div class="arch-layer">
+                            <div class="layer-info">
+                                <span class="layer-label">LAYER 05 // VERIFICATION & GOVERNANCE</span>
+                                <div class="layer-title">Adversarial Auditor & Human-in-the-Loop</div>
+                                <div class="layer-desc">Critic agents validate outputs against deterministic constraints, PII filters, and trigger human approval for high-risk actions.</div>
+                            </div>
+                            <div class="layer-techs">
+                                <span class="ai-badge">Pydantic Guard</span>
+                                <span class="ai-badge">HITL Webhooks</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MULTI-AGENT COORDINATION TOPOLOGIES -->
+        <section class="section-spacing">
+            <div class="ai-container">
+                <div class="section-header">
+                    <span class="section-subtitle">COORDINATION PATTERNS</span>
+                    <h2 class="section-title">Orchestration Topologies</h2>
+                    <p class="section-desc">
+                        Different business problems require different coordination mechanics. We implement four primary topologies.
+                    </p>
+                </div>
+
+                <div class="ai-grid-4">
+                    <div class="ai-card">
+                        <span class="node-step-index">PATTERN 01</span>
+                        <h3 class="pattern-title">Hierarchical</h3>
+                        <p class="pattern-desc">
+                            A Lead Supervisor agent directs subordinates, evaluates their partial outputs, and decides when the final deliverable is ready.
+                        </p>
+                        <div class="pattern-best">
+                            BEST FOR: Strategic research & complex decision workflows.
+                        </div>
+                    </div>
+
+                    <div class="ai-card">
+                        <span class="node-step-index">PATTERN 02</span>
+                        <h3 class="pattern-title">Sequential Pipeline</h3>
+                        <p class="pattern-desc">
+                            Agents execute in a deterministic linear sequence, each transforming and validating the payload before passing it forward.
+                        </p>
+                        <div class="pattern-best">
+                            BEST FOR: Document processing, ETL, and invoice reconciliation.
+                        </div>
+                    </div>
+
+                    <div class="ai-card">
+                        <span class="node-step-index">PATTERN 03</span>
+                        <h3 class="pattern-title">Adversarial Critic</h3>
+                        <p class="pattern-desc">
+                            A Creator agent proposes solutions while a dedicated Auditor agent aggressively searches for flaws, compliance violations, and edge cases.
+                        </p>
+                        <div class="pattern-best">
+                            BEST FOR: Legal contracts, code generation, and financial audits.
+                        </div>
+                    </div>
+
+                    <div class="ai-card">
+                        <span class="node-step-index">PATTERN 04</span>
+                        <h3 class="pattern-title">Consensus Swarm</h3>
+                        <p class="pattern-desc">
+                            Multiple diverse agents independently analyze the same dataset and vote on the outcome using weighted confidence scoring.
+                        </p>
+                        <div class="pattern-best">
+                            BEST FOR: Fraud detection, medical triage, and risk assessment.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA BANNER -->
+        <section class="section-spacing pt-0">
+            <div class="ai-container">
+                <div class="ai-cta-banner">
+                    <div class="hero-meta-badge mb-16">
+                        <span>ORCHESTRATE YOUR SWARM</span>
+                    </div>
+                    <h2>Bring Autonomous Coordination to Your Tech Stack</h2>
+                    <p>
+                        Our engineering team works alongside your developers to design custom agentic architectures, configure secure MCP connections, and deploy production swarms.
+                    </p>
+                    <div class="cta-actions">
+                        <a href="contact.html" class="ai-btn ai-btn-primary">Book an Architecture Session</a>
+                        <a href="how-we-work.html" class="ai-btn ai-btn-secondary">View 7-Phase Timeline</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="ai-container">
+            <div class="footer-top">
+                <div class="footer-brand-col">
+                    <a href="index.html" class="brand-link">
+                        <img src="interstolix-logo.png" alt="Interstolix" class="brand-logo-img footer-logo-img">
+                    </a>
+                    <p class="footer-bio">
+                        Elite AI consultancy, enterprise automation, and agentic AI orchestration. Engineering autonomous multi-agent systems that drive verifiable operational outcomes.
+                    </p>
+                    <div class="footer-contact-info">
+                        <div class="footer-contact-row">
+                            <span class="footer-contact-label">HQ</span>
+                            <span class="footer-contact-text">National Science &amp; Technology Park (NSTP) Islamabad</span>
+                        </div>
+                        <div class="footer-contact-row">
+                            <span class="footer-contact-label">TEL</span>
+                            <a href="tel:+923134490790" class="footer-contact-link">+92 3134490790</a>
+                        </div>
+                        <div class="footer-contact-row">
+                            <span class="footer-contact-label">EMAIL</span>
+                            <a href="mailto:support@interstolix.com" class="footer-contact-link">support@interstolix.com</a>
+                        </div>
+                    </div>
+                    <div class="footer-tagline">MINIMAL // INTELLIGENT // DETERMINISTIC</div>
+                </div>
+
+                <div class="footer-nav-col">
+                    <div class="footer-col-title">Solutions</div>
+                    <ul class="footer-links">
+                        <li><a href="solutions.html#consulting">AI Consulting & Strategy</a></li>
+                        <li><a href="solutions.html#automation">AI Automation (n8n/Make)</a></li>
+                        <li><a href="solutions.html#agents">AI Agent Technology</a></li>
+                        <li><a href="agentic-ai.html">Agentic AI Orchestration</a></li>
+                        <li><a href="solutions.html#development">AI-Aided Development</a></li>
+                        <li><a href="solutions.html#training">AI Training & Enablement</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-nav-col">
+                    <div class="footer-col-title">Architecture</div>
+                    <ul class="footer-links">
+                        <li><a href="agentic-ai.html#mcp">Model Context Protocol</a></li>
+                        <li><a href="agentic-ai.html#swarms">Multi-Agent Swarms</a></li>
+                        <li><a href="security.html">Zero-Hallucination Guardrails</a></li>
+                        <li><a href="security.html#privacy">Data Privacy & Isolation</a></li>
+                        <li><a href="how-we-work.html">7-Phase Execution Timeline</a></li>
+                        <li><a href="products.html">Digital Products Marketplace</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-nav-col">
+                    <div class="footer-col-title">Company</div>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Interstolix</a></li>
+                        <li><a href="about.html#ethos">Engineering Philosophy</a></li>
+                        <li><a href="industries.html">Industries & Use Cases</a></li>
+                        <li><a href="security.html">Security & Governance</a></li>
+                        <li><a href="contact.html">Book Strategy Session</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-copy">&copy; 2026 Interstolix AI Systems. All rights reserved. Built with strict monochrome engineering standards.</div>
+                <div class="footer-bottom-links">
+                    <a href="security.html">Privacy Policy</a>
+                    <a href="security.html#terms">Enterprise Terms</a>
+                    <a href="contact.html">Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Core Scripts -->
+    <script src="js/ai-canvas.js"></script>
+    <script src="js/ai-main.js"></script>
+</body>
+</html>
